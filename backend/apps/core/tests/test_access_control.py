@@ -271,18 +271,34 @@ def snapshot(ids, host, talent) -> dict:
             ]
         )
 
+    # Ordered by pk: rows made in the same instant (notifications) otherwise come back
+    # in either order, and the before/after comparison fails on order alone.
     return {
-        "bookings": list(Booking.objects.filter(vendor=host).values_list("pk", "status")),
-        "applications": list(Application.objects.filter(talent=talent).values_list("pk", "status")),
-        "gigs": list(Gig.objects.filter(vendor=host).values_list("pk", "status", "title")),
-        "properties": list(Property.all_objects.filter(vendor=host).values_list("pk", "name"))
+        "bookings": list(
+            Booking.objects.filter(vendor=host).order_by("pk").values_list("pk", "status")
+        ),
+        "applications": list(
+            Application.objects.filter(talent=talent).order_by("pk").values_list("pk", "status")
+        ),
+        "gigs": list(
+            Gig.objects.filter(vendor=host).order_by("pk").values_list("pk", "status", "title")
+        ),
+        "properties": list(
+            Property.all_objects.filter(vendor=host).order_by("pk").values_list("pk", "name")
+        )
         if hasattr(Property, "all_objects")
-        else list(Property.objects.filter(vendor=host).values_list("pk", "name")),
-        "escrow": list(Escrow.objects.values_list("pk", "status", "released_paise")),
-        "deliverables": list(Deliverable.objects.values_list("pk", "status", "due_date")),
-        "notes": list(ApplicationNote.objects.values_list("pk", "body")),
-        "notifications": list(Notification.objects.filter(user=talent).values_list("pk", "status")),
-        "profile": list(TalentProfile.objects.filter(user=talent).values_list("pk", "bio")),
+        else list(Property.objects.filter(vendor=host).order_by("pk").values_list("pk", "name")),
+        "escrow": list(Escrow.objects.order_by("pk").values_list("pk", "status", "released_paise")),
+        "deliverables": list(
+            Deliverable.objects.order_by("pk").values_list("pk", "status", "due_date")
+        ),
+        "notes": list(ApplicationNote.objects.order_by("pk").values_list("pk", "body")),
+        "notifications": list(
+            Notification.objects.filter(user=talent).order_by("pk").values_list("pk", "status")
+        ),
+        "profile": list(
+            TalentProfile.objects.filter(user=talent).order_by("pk").values_list("pk", "bio")
+        ),
     }
 
 
