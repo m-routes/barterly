@@ -27,7 +27,7 @@ locals {
   # Provider webhooks and Cloud Tasks/Scheduler callbacks carry arbitrary text and are
   # authenticated by the API itself (HMAC signature or OIDC token), so they skip the
   # WAF and rate limits. Every webhook lives at /api/v1/<app>/webhooks/.
-  armor_bypass_paths = "^/api/v1/([a-z_]+/webhooks|tasks|jobs)/"
+  armor_bypass_paths = "^/api/v1/(?:[a-z_]+/webhooks|tasks|jobs)/"
   waf_rules = [
     "sqli-v33-stable",
     "xss-v33-stable",
