@@ -51,10 +51,22 @@ function withCookies(response: NextResponse, cookies: CookieSpec[]): NextRespons
   return response;
 }
 
+/**
+ * The origin the browser used. Behind Cloud Run (and the load balancer) TLS ends at
+ * Google's front end, so the server sees http:// and nextUrl.origin never equals the
+ * browser's https:// Origin. Google sets X-Forwarded-Proto; the Host header is the
+ * name the browser asked for.
+ */
+function siteOrigin(request: NextRequest): string {
+  const host = request.headers.get("host") || request.nextUrl.host;
+  const scheme = isSecure(request) ? "https" : request.nextUrl.protocol.replace(/:$/, "");
+  return `${scheme}://${host}`;
+}
+
 /** Same-origin check for unsafe methods. Browsers always send Origin on these. */
 function isSameOrigin(request: NextRequest): boolean {
   const origin = request.headers.get("origin");
-  if (origin) return origin === request.nextUrl.origin;
+  if (origin) return origin === siteOrigin(request);
   return request.headers.get("sec-fetch-site") !== "cross-site";
 }
 
