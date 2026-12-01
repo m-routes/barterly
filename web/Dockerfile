@@ -35,6 +35,11 @@ ENV SENTRY_RELEASE=${GIT_SHA} \
     NEXT_TELEMETRY_DISABLED=1 \
     PORT=8080 \
     HOSTNAME=0.0.0.0
+# Debian security updates first: the base image can lag Debian's fixes (libpam, zlib,
+# zstd in Dec 2026), and the image scan in web.yml fails on any HIGH one.
+RUN apt-get update \
+    && apt-get upgrade -y --no-install-recommends \
+    && rm -rf /var/lib/apt/lists/*
 # The server runs with node alone: drop the npm and corepack the base image bundles
 # (they carried known vulnerabilities, and an attacker could use them).
 RUN rm -rf /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/corepack \
