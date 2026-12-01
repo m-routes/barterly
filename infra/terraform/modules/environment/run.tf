@@ -25,7 +25,7 @@ locals {
     TASKS_AUDIENCE       = local.api_url
     TASKS_INVOKER_EMAIL  = google_service_account.tasks.email
     # Links in emails, SMS and web push open the web console.
-    WEB_APP_URL = local.web_origins[length(local.web_origins) - 1]
+    WEB_APP_URL = local.web_url
     # Instagram post stats, after Meta app review (see docs/deliverables.md).
     INSTAGRAM_STATS_ENABLED       = var.instagram_stats_enabled ? "true" : "false"
     INSTAGRAM_BUSINESS_ACCOUNT_ID = var.instagram_business_account_id

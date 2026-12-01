@@ -56,7 +56,7 @@ variable "edge_enabled" {
 }
 
 variable "media_domain" {
-  description = "Media through Cloud CDN, e.g. media.barterly.in (empty: Cloud Storage signed URLs)."
+  description = "Media through Cloud CDN, e.g. media.barterly.shop (empty: Cloud Storage signed URLs)."
   type        = string
   default     = ""
 }
@@ -71,4 +71,10 @@ variable "armor_preview" {
   description = "Cloud Armor rules log instead of block (use for the first days after enabling)."
   type        = bool
   default     = false
+}
+
+variable "domains_live" {
+  description = "Set true once DNS points at the load balancer and the certificate is ACTIVE (docs/edge.md). Until then jobs and checks use the run.app URLs."
+  type        = bool
+  default     = true
 }

@@ -51,7 +51,7 @@ test("the grievance officer is one click from the landing page", async ({ page }
     route.fulfill({
       json: {
         name: "A. Officer",
-        email: "grievance@barterly.in",
+        email: "grievance@barterly.shop",
         phone: "",
         address: "Bengaluru",
         hours: "Mon–Fri",
@@ -67,7 +67,7 @@ test("the grievance officer is one click from the landing page", async ({ page }
     .click();
   await expect(page).toHaveURL(/\/grievance$/);
   await expect(page.getByText("A. Officer")).toBeVisible();
-  await expect(page.getByRole("link", { name: "grievance@barterly.in" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "grievance@barterly.shop" })).toBeVisible();
 });
 
 test("a vendor withdraws location consent from the console", async ({ page }) => {

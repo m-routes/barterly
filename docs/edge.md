@@ -6,10 +6,10 @@ external Application Load Balancer in front of its Cloud Run services and bucket
 
 ```
                    ┌────────────── Cloud Armor (WAF, rate limits) ──────────────┐
-barterly.in      ──┤ web (Cloud Run)              /_next/static/* → CDN         │
-www.barterly.in  ──┤ 301 → barterly.in                                          │
-api.barterly.in  ──┤ api (Cloud Run)              /static/* → static bucket CDN │
-media.barterly.in ─┤ private media bucket via Cloud CDN, signed URLs only       │
+barterly.shop      ──┤ web (Cloud Run)              /_next/static/* → CDN         │
+www.barterly.shop  ──┤ 301 → barterly.shop                                          │
+api.barterly.shop  ──┤ api (Cloud Run)              /static/* → static bucket CDN │
+media.barterly.shop ─┤ private media bucket via Cloud CDN, signed URLs only       │
                    └─────────────────────────────────────────────────────────────┘
 http://*  → 301 https://   (TLS 1.2+, MODERN cipher profile, HSTS from the apps)
 ```
@@ -30,17 +30,28 @@ gets an IPv4 address). Production:
 
 | Name | Type | Value |
 | --- | --- | --- |
-| `barterly.in` | A | `edge_ip` |
-| `www.barterly.in` | A | `edge_ip` |
-| `api.barterly.in` | A | `edge_ip` |
-| `media.barterly.in` | A | `edge_ip` |
+| `barterly.shop` | A | `edge_ip` |
+| `www.barterly.shop` | A | `edge_ip` |
+| `api.barterly.shop` | A | `edge_ip` |
+| `media.barterly.shop` | A | `edge_ip` |
 
 Also add a **CAA** record allowing Google's CA, if the zone has any CAA records:
-`barterly.in. CAA 0 issue "pki.goog"`.
+`barterly.shop. CAA 0 issue "pki.goog"`.
 
-Staging uses the same layout under `staging.barterly.in`
+Staging uses the same layout under `staging.barterly.shop`
 (`envs/staging/terraform.tfvars.example`). Turn it on there first, so every edge
 change is tried in staging before production.
+
+### Turning the domains on in two steps
+
+The scheduler jobs, Cloud Tasks, the uptime checks and links in emails all follow
+the API and web URLs. Move them to the custom domains only after the domains work:
+
+1. `edge_enabled = true`, `domains_live = false`, then apply. This creates the
+   load balancer, the IP and the certificate; everything keeps using run.app.
+2. Add the DNS records and wait for the certificate to show `ACTIVE`.
+3. `domains_live = true`, then apply. Jobs, tasks, uptime checks and email links
+   switch to the domains.
 
 ## TLS
 
@@ -61,7 +72,7 @@ new certificate before the old one is removed, so there's no gap.
 
 The SSL policy allows TLS 1.2 and 1.3 with the MODERN profile. Port 80 only redirects
 to HTTPS. HSTS comes from the apps (Django in production; Next.js with `preload`).
-Submit `barterly.in` to hstspreload.org only once every subdomain serves HTTPS.
+Submit `barterly.shop` to hstspreload.org only once every subdomain serves HTTPS.
 
 ## Cloud Armor
 
@@ -100,15 +111,15 @@ signature with `opt_out_rule_ids` rather than turning the whole rule off. Then s
 
 | Path | Backend | Caching |
 | --- | --- | --- |
-| `barterly.in/_next/static/*` | web (a second backend service, CDN on) | By origin headers: Next.js marks these `public, immutable` (content-hashed names) |
-| `api.barterly.in/static/*` | static bucket (public) | All static content; 1 h default, 1 day max (names aren't hashed) |
-| `media.barterly.in/*` | media bucket (private) | Everything for up to 1 h, and only for requests with a valid Cloud CDN signature |
+| `barterly.shop/_next/static/*` | web (a second backend service, CDN on) | By origin headers: Next.js marks these `public, immutable` (content-hashed names) |
+| `api.barterly.shop/static/*` | static bucket (public) | All static content; 1 h default, 1 day max (names aren't hashed) |
+| `media.barterly.shop/*` | media bucket (private) | Everything for up to 1 h, and only for requests with a valid Cloud CDN signature |
 | everything else | web / API | Never cached |
 
 Pages are never cached at the edge, because signed-in pages are personal. Only
 `/_next/static/` goes through the CDN backend.
 
-Django's `STATIC_URL` becomes `https://api.barterly.in/static/` (Terraform sets
+Django's `STATIC_URL` becomes `https://api.barterly.shop/static/` (Terraform sets
 `STATIC_URL`).
 
 ### Media through the CDN
@@ -131,7 +142,7 @@ terraform apply   # grants the fill account read access, wires MEDIA_CDN_* into 
 Check it before launch:
 - A signed URL from the API loads the image.
 - The same URL with `Signature` changed returns 403.
-- `https://media.barterly.in/<any key>` with no signature returns 403. Never ship if
+- `https://media.barterly.shop/<any key>` with no signature returns 403. Never ship if
   it doesn't.
 
 Deleting a file removes it from the bucket at once. A copy cached at the edge can
@@ -140,7 +151,7 @@ within 15 minutes, can fetch it. For erasure requests that must be immediate,
 invalidate the path too:
 
 ```bash
-gcloud compute url-maps invalidate-cdn-cache barterly-edge-production --host media.barterly.in --path "/users/<id>/*" --async
+gcloud compute url-maps invalidate-cdn-cache barterly-edge-production --host media.barterly.shop --path "/users/<id>/*" --async
 ```
 
 Key rotation is described in the comments of `infra/scripts/set-cdn-key.sh`.
@@ -164,7 +175,7 @@ Key rotation is described in the comments of `infra/scripts/set-cdn-key.sh`.
   - smoke-test candidates through a tagged URL behind the load balancer.
 
   Until then, apps and browsers only know the custom domains (the production app
-  build uses `https://api.barterly.in`).
+  build uses `https://api.barterly.shop`).
 
 ## Monitoring
 
