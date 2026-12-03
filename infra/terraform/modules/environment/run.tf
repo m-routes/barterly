@@ -25,7 +25,7 @@ locals {
     TASKS_AUDIENCE       = local.api_url
     TASKS_INVOKER_EMAIL  = google_service_account.tasks.email
     # Links in emails, SMS and web push open the web console.
-    WEB_APP_URL = local.web_origins[length(local.web_origins) - 1]
+    WEB_APP_URL = local.web_url
     # Instagram post stats, after Meta app review (see docs/deliverables.md).
     INSTAGRAM_STATS_ENABLED       = var.instagram_stats_enabled ? "true" : "false"
     INSTAGRAM_BUSINESS_ACCOUNT_ID = var.instagram_business_account_id
@@ -33,10 +33,11 @@ locals {
 
   # Behind the load balancer (edge.tf): its address, so the API can drop its hop from
   # X-Forwarded-For, and static files from the CDN on the API's own domain.
-  edge_env = var.edge_enabled ? {
-    EDGE_PROXY_IPS = google_compute_global_address.edge[0].address
-    STATIC_URL     = "https://${var.api_domains[0]}/static/"
-  } : {}
+  edge_env = merge(
+    var.edge_enabled ? { EDGE_PROXY_IPS = google_compute_global_address.edge[0].address } : {},
+    # Static files move to the CDN path only once the domain works (domains_live).
+    var.edge_enabled && local.live ? { STATIC_URL = "https://${var.api_domains[0]}/static/" } : {},
+  )
 
   # Media through Cloud CDN once the signing key exists (set-cdn-key.sh).
   media_cdn_env = local.media_cdn && var.media_cdn_signing_enabled ? {

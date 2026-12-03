@@ -24,7 +24,7 @@ adds consent records, account export and deletion, and the public legal pages
 | --- | --- | --- |
 | Does your app collect or share any of the required user data types? | Yes | See below |
 | Is all of the user data collected by your app encrypted in transit? | Yes | HTTPS only: `usesCleartextTraffic="false"`, HSTS, TLS 1.2+ at the edge |
-| Do you provide a way for users to request that their data is deleted? | Yes | In-app and web deletion from `feat/privacy`. Give the web URL `https://barterly.in/account/privacy` |
+| Do you provide a way for users to request that their data is deleted? | Yes | In-app and web deletion from `feat/privacy`. Give the web URL `https://barterly.shop/account/privacy` |
 | Shared with third parties? | No | Firebase (Google), Sentry, Razorpay/RazorpayX and the KYC provider act as service providers on our behalf. A host seeing an application is a transfer the person starts, which Play exempts. |
 
 **Data types.** All are *collected*, *not shared*, and *not processed ephemerally*.
@@ -104,7 +104,7 @@ video recording.
 
 | Host | Why | What it receives |
 | --- | --- | --- |
-| `api.barterly.in`, `media.barterly.in` | The app's backend and media CDN | Everything above |
+| `api.barterly.shop`, `media.barterly.shop` | The app's backend and media CDN | Everything above |
 | `storage.googleapis.com` | Uploads (signed URLs) | The files the person picks |
 | Firebase Auth / FCM (Google) | Sign-in by SMS code; push delivery | Phone number; push token |
 | Sentry (`*.ingest.sentry.io`) | Crash reports | Crash data, device model/OS, account id |

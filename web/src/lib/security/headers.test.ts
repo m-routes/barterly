@@ -42,15 +42,15 @@ describe("contentSecurityPolicy", () => {
   it("allows images and video from the media CDN origins, https only", () => {
     const csp = contentSecurityPolicy({
       mediaOrigins: [
-        "https://media.barterly.in",
-        " https://media.staging.barterly.in ",
+        "https://media.barterly.shop",
+        " https://media.staging.barterly.shop ",
         "http://x.test",
         "nonsense",
       ],
     });
-    expect(directive(csp, "img-src")).toContain("https://media.barterly.in");
-    expect(directive(csp, "img-src")).toContain("https://media.staging.barterly.in");
-    expect(directive(csp, "media-src")).toContain("https://media.barterly.in");
+    expect(directive(csp, "img-src")).toContain("https://media.barterly.shop");
+    expect(directive(csp, "img-src")).toContain("https://media.staging.barterly.shop");
+    expect(directive(csp, "media-src")).toContain("https://media.barterly.shop");
     expect(csp).not.toContain("http://x.test");
     expect(csp).not.toContain("nonsense");
   });

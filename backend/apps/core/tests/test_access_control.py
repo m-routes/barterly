@@ -270,18 +270,33 @@ def snapshot(ids, host, talent) -> dict:
             ]
         )
 
+    # Sorted: databases return unordered rows in any order, which made this flaky.
     return {
-        "bookings": list(Booking.objects.filter(vendor=host).values_list("pk", "status")),
-        "applications": list(Application.objects.filter(talent=talent).values_list("pk", "status")),
-        "gigs": list(Gig.objects.filter(vendor=host).values_list("pk", "status", "title")),
-        "properties": list(Property.all_objects.filter(vendor=host).values_list("pk", "name"))
+        "bookings": sorted(
+            Booking.objects.filter(vendor=host).values_list("pk", "status"), key=str
+        ),
+        "applications": sorted(
+            Application.objects.filter(talent=talent).values_list("pk", "status"), key=str
+        ),
+        "gigs": sorted(
+            Gig.objects.filter(vendor=host).values_list("pk", "status", "title"), key=str
+        ),
+        "properties": sorted(
+            Property.all_objects.filter(vendor=host).values_list("pk", "name"), key=str
+        )
         if hasattr(Property, "all_objects")
-        else list(Property.objects.filter(vendor=host).values_list("pk", "name")),
-        "escrow": list(Escrow.objects.values_list("pk", "status", "released_paise")),
-        "deliverables": list(Deliverable.objects.values_list("pk", "status", "due_date")),
-        "notes": list(ApplicationNote.objects.values_list("pk", "body")),
-        "notifications": list(Notification.objects.filter(user=talent).values_list("pk", "status")),
-        "profile": list(TalentProfile.objects.filter(user=talent).values_list("pk", "bio")),
+        else sorted(Property.objects.filter(vendor=host).values_list("pk", "name"), key=str),
+        "escrow": sorted(Escrow.objects.values_list("pk", "status", "released_paise"), key=str),
+        "deliverables": sorted(
+            Deliverable.objects.values_list("pk", "status", "due_date"), key=str
+        ),
+        "notes": sorted(ApplicationNote.objects.values_list("pk", "body"), key=str),
+        "notifications": sorted(
+            Notification.objects.filter(user=talent).values_list("pk", "status"), key=str
+        ),
+        "profile": sorted(
+            TalentProfile.objects.filter(user=talent).values_list("pk", "bio"), key=str
+        ),
     }
 
 

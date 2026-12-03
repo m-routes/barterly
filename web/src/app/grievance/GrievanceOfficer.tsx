@@ -16,7 +16,7 @@ export function GrievanceOfficer() {
     return (
       <ErrorState
         title="We couldn't load the contact details"
-        description={`${describeError(state.error)} You can also write to grievance@barterly.in.`}
+        description={`${describeError(state.error)} You can also write to grievance@barterly.shop.`}
         retry={() => void reload()}
       />
     );

@@ -320,7 +320,7 @@ BILLING_SUPPLIER = {
     "gstin": env_str("BILLING_SUPPLIER_GSTIN", "[GSTIN]"),
     "address": env_str("BILLING_SUPPLIER_ADDRESS", "[Registered address]"),
     "state": env_str("BILLING_SUPPLIER_STATE", "Karnataka"),
-    "email": env_str("BILLING_SUPPLIER_EMAIL", "billing@barterly.in"),
+    "email": env_str("BILLING_SUPPLIER_EMAIL", "billing@barterly.shop"),
 }
 
 # Money (apps.money): the ledger and escrow for paid and hybrid bookings.
@@ -500,7 +500,7 @@ NOTIFICATION_PROVIDERS = {
 NOTIFICATION_MAX_ATTEMPTS = env_int("NOTIFICATION_MAX_ATTEMPTS", 6)
 # The web console, for links in emails, SMS and web push.
 WEB_APP_URL = env_str("WEB_APP_URL", "http://localhost:3000")
-DEFAULT_FROM_EMAIL = env_str("DEFAULT_FROM_EMAIL", "Barterly <notifications@barterly.in>")
+DEFAULT_FROM_EMAIL = env_str("DEFAULT_FROM_EMAIL", "Barterly <notifications@barterly.shop>")
 EMAIL_BACKEND = env_str("EMAIL_BACKEND", "django.core.mail.backends.console.EmailBackend")
 EMAIL_HOST = env_str("EMAIL_HOST", "localhost")
 EMAIL_PORT = env_int("EMAIL_PORT", 587)
@@ -557,7 +557,7 @@ PRIVACY_DELETION_GRACE_DAYS = env_int("PRIVACY_DELETION_GRACE_DAYS", 7)
 # grievance page. LEGAL REVIEW NEEDED: name and contact before launch.
 GRIEVANCE_OFFICER = {
     "name": env_str("GRIEVANCE_OFFICER_NAME", "[Grievance Officer name]"),
-    "email": env_str("GRIEVANCE_OFFICER_EMAIL", "grievance@barterly.in"),
+    "email": env_str("GRIEVANCE_OFFICER_EMAIL", "grievance@barterly.shop"),
     "phone": env_str("GRIEVANCE_OFFICER_PHONE", ""),
     "address": env_str("GRIEVANCE_OFFICER_ADDRESS", "[Registered office address]"),
     "hours": env_str("GRIEVANCE_OFFICER_HOURS", "Monday to Friday, 10:00 to 18:00 IST"),

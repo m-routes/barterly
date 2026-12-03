@@ -245,8 +245,14 @@ variable "edge_enabled" {
   default     = false
 }
 
+variable "domains_live" {
+  description = "The custom domains resolve and have a certificate: scheduler jobs, Cloud Tasks, uptime checks and links use them. False while DNS and the certificate are being set up (the load balancer still gets created); the run.app URLs are used meanwhile."
+  type        = bool
+  default     = true
+}
+
 variable "media_domain" {
-  description = "Host for media through Cloud CDN, e.g. media.barterly.in. Empty: media stays on Cloud Storage signed URLs."
+  description = "Host for media through Cloud CDN, e.g. media.barterly.shop. Empty: media stays on Cloud Storage signed URLs."
   type        = string
   default     = ""
 }

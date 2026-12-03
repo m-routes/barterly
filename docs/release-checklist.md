@@ -31,7 +31,7 @@ Done by a person with project owner / store admin access. Claude doesn't do thes
   - "Prevent self-review" on.
 - [ ] Environment variables: `PUBLIC_API_URL` and `PUBLIC_WEB_URL` (the custom domains)
       on `staging` and `production`, and `WEB_URL` set to the canonical domain. Repository
-      variable `MEDIA_CDN_ORIGINS=https://media.barterly.in,https://media.staging.barterly.in`.
+      variable `MEDIA_CDN_ORIGINS=https://media.barterly.shop,https://media.staging.barterly.shop`.
 - [ ] Environment `mobile-release`:
   - required reviewers;
   - tags `mobile-v*.*.*`;

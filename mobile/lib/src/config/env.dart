@@ -59,7 +59,7 @@ class AppConfig {
   }
 
   /// The public web site: legal pages and the grievance officer live there.
-  static const defaultWebBaseUrl = 'https://barterly.in';
+  static const defaultWebBaseUrl = 'https://barterly.shop';
 
   final String webBaseUrl;
 
@@ -85,7 +85,7 @@ class AppConfig {
 
   static String _defaultBaseUrl(AppEnv env) => switch (env) {
     // Through the load balancer and Cloud Armor (docs/edge.md), never run.app.
-    AppEnv.production => 'https://api.barterly.in',
+    AppEnv.production => 'https://api.barterly.shop',
     AppEnv.staging =>
       'https://barterly-api-staging-430344535597.asia-south1.run.app',
     // The Android emulator reaches the host machine at 10.0.2.2.

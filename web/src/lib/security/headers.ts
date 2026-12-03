@@ -16,7 +16,7 @@ export type CspOptions = {
   /** The map tile template, e.g. https://tile.openstreetmap.org/{z}/{x}/{y}.png */
   tileUrl?: string;
   /**
-   * Media CDN origins (docs/edge.md), e.g. "https://media.barterly.in". One image is
+   * Media CDN origins (docs/edge.md), e.g. "https://media.barterly.shop". One image is
    * promoted from staging to production, so this lists both environments' hosts.
    */
   mediaOrigins?: string[];

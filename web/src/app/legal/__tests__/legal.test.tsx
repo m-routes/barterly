@@ -50,7 +50,7 @@ describe("GrievanceOfficer", () => {
       vi.fn(async () =>
         jsonResponse(200, {
           name: "A. Officer",
-          email: "grievance@barterly.in",
+          email: "grievance@barterly.shop",
           phone: "",
           address: "Bengaluru",
           hours: "Mon–Fri",
@@ -61,9 +61,9 @@ describe("GrievanceOfficer", () => {
     );
     render(<GrievanceOfficer />);
     expect(await screen.findByText("A. Officer")).toBeVisible();
-    expect(screen.getByRole("link", { name: "grievance@barterly.in" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "grievance@barterly.shop" })).toHaveAttribute(
       "href",
-      "mailto:grievance@barterly.in",
+      "mailto:grievance@barterly.shop",
     );
     expect(screen.getByText(/within 24 hours and resolve them within 15 days/)).toBeVisible();
   });

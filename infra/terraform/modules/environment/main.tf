@@ -20,8 +20,11 @@ locals {
   web_run_host       = "${local.web_name}-${local.project_number}.${var.region}.run.app"
 
   api_hosts = concat([local.api_run_host, local.api_candidate_host], var.api_domains)
-  api_url   = length(var.api_domains) > 0 ? "https://${var.api_domains[0]}" : "https://${local.api_run_host}"
-  web_url   = length(var.web_domains) > 0 ? "https://${var.web_domains[0]}" : "https://${local.web_run_host}"
+  # Scheduler, Cloud Tasks and the uptime checks call api_url, so it moves to the custom
+  # domain only once DNS and the certificate work (domains_live; docs/edge.md).
+  live    = var.domains_live && length(var.api_domains) > 0
+  api_url = local.live ? "https://${var.api_domains[0]}" : "https://${local.api_run_host}"
+  web_url = var.domains_live && length(var.web_domains) > 0 ? "https://${var.web_domains[0]}" : "https://${local.web_run_host}"
   web_origins = concat(
     ["https://${local.web_run_host}"],
     [for d in var.web_domains : "https://${d}"],
