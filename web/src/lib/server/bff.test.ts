@@ -109,6 +109,38 @@ describe("forwarding", () => {
     expect(upstream).not.toHaveBeenCalled();
   });
 
+  it("accepts the browser's https origin behind Cloud Run's TLS proxy", async () => {
+    // Cloud Run terminates TLS: the server sees http:// plus X-Forwarded-Proto.
+    const behindProxy = (origin: string) =>
+      new NextRequest("http://web.test/api/v1/me/role/", {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          host: "web.test",
+          "x-forwarded-proto": "https",
+          origin,
+        },
+        body: "{}",
+      });
+    upstream.mockResolvedValue(jsonResponse(200, {}));
+    expect((await handleApiRequest(behindProxy("https://web.test"), API)).status).toBe(200);
+    const evil = await handleApiRequest(behindProxy("https://evil.test"), API);
+    expect(evil.status).toBe(403);
+    expect((await evil.json()).code).toBe("cross_origin");
+  });
+
+  it("still rejects an http origin when the request came in over https", async () => {
+    const response = await handleApiRequest(
+      new NextRequest("http://web.test/api/v1/me/role/", {
+        method: "POST",
+        headers: { host: "web.test", "x-forwarded-proto": "https", origin: "http://web.test" },
+        body: "{}",
+      }),
+      API,
+    );
+    expect(response.status).toBe(403);
+  });
+
   it("returns 502 api_unavailable when the API can't be reached", async () => {
     upstream.mockRejectedValue(new TypeError("fetch failed"));
     const response = await handleApiRequest(request("/api/v1/me/"), API);
