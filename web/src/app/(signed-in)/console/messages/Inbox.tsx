@@ -1,12 +1,9 @@
 "use client";
 
-import Link from "next/link";
-
-import { ApplicationStatusChip, Chip } from "@/components/ui/StatusChip";
+import { ConversationList } from "@/components/chat/ConversationList";
 import { EmptyState, ErrorState, LoadingState } from "@/components/ui/states";
 import { api, unwrap } from "@/lib/api/client";
 import { describeError } from "@/lib/api/errors";
-import { formatDate } from "@/lib/format";
 import { useLoad } from "@/lib/hooks/useLoad";
 
 /** Conversations with applicants, newest first. Loaded once: only an open chat polls. */
@@ -38,30 +35,10 @@ export function Inbox() {
         />
       ) : null}
       {state.status === "ready" && state.data.results.length ? (
-        <ul className="inbox">
-          {state.data.results.map((c) => (
-            <li key={c.id}>
-              <Link href={`/console/messages/${c.id}`} className="inbox__row">
-                <span className="inbox__who">
-                  <strong>{c.other.name}</strong>
-                  <span className="field__hint">{c.gig_title}</span>
-                </span>
-                <span className="inbox__last">
-                  {c.last_message
-                    ? `${c.last_message.mine ? "You: " : ""}${c.last_message.body}`
-                    : "No messages yet"}
-                </span>
-                <span className="inbox__meta">
-                  <ApplicationStatusChip status={c.application_status} />
-                  {c.unread ? <Chip tone="dark">{c.unread} unread</Chip> : null}
-                  <span className="field__hint">
-                    {formatDate(c.last_message_at ?? c.opened_at)}
-                  </span>
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <ConversationList
+          conversations={state.data.results}
+          hrefFor={(id) => `/console/messages/${id}`}
+        />
       ) : null}
     </div>
   );
