@@ -31,3 +31,10 @@ export const vendorUser = {
   needs_consent: false,
   created_at: "2026-11-01T10:00:00Z",
 };
+
+export const talentUser = {
+  ...vendorUser,
+  id: "8b0c1d2e-0000-4000-8000-000000000002",
+  phone: "+919812345678",
+  role: "talent" as const,
+};

@@ -54,7 +54,7 @@ class TestMaking:
         notification = offer_for(person)
         assert notification.title == "आपको ऑफ़र मिला है"
         assert notification.app_path == "/trips/offer/a1"
-        assert notification.web_url == "https://web.test/console/applicants/a1"
+        assert notification.web_url == "https://web.test/talent/applications/a1"
         deliveries = by_channel(notification)
         assert set(deliveries) == {"in_app", "push", "email", "sms"}  # offer defaults
         assert deliveries["in_app"].status == DeliveryStatus.SENT
@@ -112,7 +112,7 @@ class TestMaking:
         assert message.to == ("token-1",)
         assert (message.app_path, message.web_url) == (
             "/trips/offer/a1",
-            "https://web.test/console/applicants/a1",
+            "https://web.test/talent/applications/a1",
         )
         assert FakeProvider.outbox["email"][0].to == ("riya@example.com",)
         assert FakeProvider.outbox["sms"][0].to == (person.phone,)

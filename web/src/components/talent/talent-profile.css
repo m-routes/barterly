@@ -1,0 +1,56 @@
+/* Talent profile form: skills and languages as checkbox lists (same look as the console's). */
+
+.pick-list {
+  display: grid;
+  gap: 0 var(--space-4);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.pick-list > legend {
+  margin-bottom: var(--space-2);
+  padding: 0;
+}
+
+.pick-list__hint,
+.pick-list__error {
+  grid-column: 1 / -1;
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-sm);
+}
+
+.pick-list__hint {
+  color: var(--color-ink-muted);
+}
+
+.pick-list__error {
+  color: var(--color-danger);
+  font-weight: 600;
+}
+
+.pick-list__item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--touch-target);
+  cursor: pointer;
+}
+
+.pick-list__item input {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0;
+  flex: none;
+  accent-color: var(--color-accent);
+}
+
+@media (min-width: 40rem) {
+  .pick-list {
+    grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+  }
+
+  .pick-list > legend {
+    grid-column: 1 / -1;
+  }
+}
