@@ -1,9 +1,11 @@
+import "@/components/talent/discover/discover.css";
+
 import type { Metadata } from "next";
 
-import { PendingSection } from "../PendingSection";
+import { MyApplications } from "@/components/talent/applications/MyApplications";
 
 export const metadata: Metadata = { title: "Applications · Barterly" };
 
 export default function TalentApplicationsPage() {
-  return <PendingSection href="/talent/applications" />;
+  return <MyApplications />;
 }
