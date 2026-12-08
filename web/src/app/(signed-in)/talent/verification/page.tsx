@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 
-import { PendingSection } from "../PendingSection";
+import { TalentVerificationPage } from "./TalentVerificationPage";
+
+import "./verification.css";
 
 export const metadata: Metadata = { title: "Verification · Barterly" };
 
-export default function TalentVerificationPage() {
-  return <PendingSection href="/talent/verification" />;
+export default function Page() {
+  return <TalentVerificationPage />;
 }
