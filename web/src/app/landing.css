@@ -1,22 +1,13 @@
 /*
- * Public landing page. Mobile first, like globals.css.
- *
- * The landing uses a coral accent instead of the console's green. It overrides the
- * accent tokens on .landing, so the shared .button styles follow.
- * Contrast (WCAG 2.1 AA) on --color-ground:
- *   coral 4.95 · white on coral 5.24 · coral on pink card 4.64
- *   chip text on its pastel: 8.2 to 12.2
- * The bright coral circle (--landing-coral-bright) is decoration only and never carries text.
+ * Public landing page. Mobile first, like globals.css, whose tokens set the coral theme
+ * for every page. Chip text on its pastel: 8.2 to 12.2 (WCAG AA).
+ * The bright coral circle is decoration only and never carries text.
  */
 
 .landing {
-  --color-accent: #c0402a;
-  --color-accent-hover: #a3361f;
-  --color-accent-soft: #fdeeea;
-  --color-focus: #c0402a;
-  --landing-coral-bright: #f07a62;
-  --landing-lavender: #e4dcfb;
-  --landing-pink: #fdf1ee;
+  --landing-coral-bright: var(--color-coral-bright);
+  --landing-lavender: var(--color-lavender);
+  --landing-pink: var(--color-pink);
   --landing-max: 76rem;
 
   overflow-x: clip;
@@ -55,7 +46,6 @@
 
 .landing__cta .button {
   white-space: nowrap;
-  border-radius: var(--radius-sm);
   padding: 0 var(--space-3);
   font-size: var(--text-sm);
 }
@@ -171,7 +161,6 @@
   flex: 1 1 100%;
   min-height: 3.25rem;
   min-width: 8rem;
-  border-radius: var(--radius-sm);
 }
 
 .chips {
