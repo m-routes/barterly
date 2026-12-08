@@ -1,0 +1,36 @@
+/* Talent verification: the trusted-member note and the Instagram bio code. */
+
+.talent-verification .notice--trusted {
+  background: var(--color-accent-soft);
+}
+
+.talent-verification .actions-row--start {
+  justify-content: flex-start;
+}
+
+.bio-code {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--color-accent-soft);
+}
+
+.bio-code p {
+  margin: 0;
+}
+
+.bio-code__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.bio-code__code {
+  font-size: var(--text-lg);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  overflow-wrap: anywhere;
+  user-select: all;
+}

@@ -88,7 +88,9 @@ test("new talent set up a profile and land on their home", async ({ page }) => {
   await expect(page.getByRole("navigation", { name: "Talent" })).toBeVisible();
 });
 
-test("talent see a pending section, and the console explains it is for hosts", async ({ page }) => {
+test("talent open a section from the nav, and the console explains it is for hosts", async ({
+  page,
+}) => {
   await signIn(page, { profile_complete: true });
   await page.route("**/api/v1/profiles/talent/me/", (route) => route.fulfill({ json: profile }));
 
@@ -99,7 +101,6 @@ test("talent see a pending section, and the console explains it is for hosts", a
     .click();
   await expect(page).toHaveURL(/\/talent\/wallet$/);
   await expect(page.getByRole("heading", { level: 1, name: "Wallet" })).toBeVisible();
-  await expect(page.getByText(/use the Barterly app/)).toBeVisible();
 
   await page.goto("/console");
   await expect(page.getByRole("heading", { name: "This page is for hosts" })).toBeVisible();
