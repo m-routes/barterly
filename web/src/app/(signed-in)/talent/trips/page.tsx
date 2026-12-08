@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 
-import { PendingSection } from "../PendingSection";
+import "@/components/talent/trips/trips.css";
+
+import { TripsList } from "@/components/talent/trips/TripsList";
 
 export const metadata: Metadata = { title: "Trips · Barterly" };
 
 export default function TalentTripsPage() {
-  return <PendingSection href="/talent/trips" />;
+  return <TripsList />;
 }
