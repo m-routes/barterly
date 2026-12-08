@@ -1,0 +1,102 @@
+/* Talent: reviewing a stay (trips/[agreementId]/review). */
+
+.review-page {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.stars {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.stars__label {
+  padding: 0;
+  font-weight: 600;
+}
+
+.stars__options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.stars__star {
+  display: inline-grid;
+  place-items: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  border-radius: 0.5rem;
+  color: var(--color-ink-muted);
+  font-size: 1.75rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.stars__star--on {
+  color: var(--color-accent);
+}
+
+.stars__star:hover {
+  background: var(--color-surface-sunken);
+}
+
+.stars__star:has(input:focus-visible) {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.stars-shown {
+  color: var(--color-accent);
+  font-size: 1.25rem;
+  letter-spacing: 0.1em;
+}
+
+.review-card__rating {
+  margin: 0;
+}
+
+.review-card__scores {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+  gap: var(--space-1) var(--space-3);
+  margin: 0;
+}
+
+.review-card__scores div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.review-card__scores dt {
+  color: var(--color-ink-muted);
+}
+
+.review-card__scores dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.review-card__reply {
+  padding-left: var(--space-3);
+  border-left: 3px solid var(--color-border-strong);
+}
+
+.review-card__reply p {
+  margin: 0;
+}
+
+.review-card__reply-label {
+  color: var(--color-ink-muted);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.review-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}

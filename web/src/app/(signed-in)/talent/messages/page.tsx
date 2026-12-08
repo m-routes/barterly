@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 
-import { PendingSection } from "../PendingSection";
+import { TalentInbox } from "./TalentInbox";
 
 export const metadata: Metadata = { title: "Messages · Barterly" };
 
 export default function TalentMessagesPage() {
-  return <PendingSection href="/talent/messages" />;
+  return <TalentInbox />;
 }
