@@ -7,7 +7,8 @@ describe("homeFor", () => {
     [{ role: "", profile_complete: false }, "/onboarding/role"],
     [{ role: "vendor", profile_complete: false }, "/onboarding/vendor"],
     [{ role: "vendor", profile_complete: true }, "/console"],
-    [{ role: "talent", profile_complete: false }, "/talent"],
+    [{ role: "talent", profile_complete: false }, "/onboarding/talent"],
+    [{ role: "talent", profile_complete: true }, "/talent"],
     [{ role: "admin", profile_complete: true }, "/console"],
   ] as const)("%o → %s", (user, expected) => {
     expect(homeFor(user)).toBe(expected);

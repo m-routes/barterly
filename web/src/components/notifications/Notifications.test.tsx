@@ -4,10 +4,10 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import type { AppNotification, NotificationPreferences } from "@/lib/api/types";
 
-import { page } from "../../../../../test/fixtures";
-import { errorBody, jsonResponse } from "../../../../../test/http";
+import { page } from "../../../test/fixtures";
+import { errorBody, jsonResponse } from "../../../test/http";
 
-import { consolePath } from "./links";
+import { areaPath } from "@/components/shell/area";
 import { NotificationInbox } from "./NotificationInbox";
 import { NotificationSettings } from "./NotificationSettings";
 import { NotificationBell } from "./NotificationBell";
@@ -96,11 +96,18 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-describe("consolePath", () => {
-  it("keeps only links into the console", () => {
-    expect(consolePath("https://web.test/console/agreements/ag1")).toBe("/console/agreements/ag1");
-    expect(consolePath("https://web.test/talent")).toBeNull();
-    expect(consolePath("not a url")).toBeNull();
+describe("areaPath", () => {
+  it("keeps only links into the given area", () => {
+    expect(areaPath("https://web.test/console/agreements/ag1", "/console")).toBe(
+      "/console/agreements/ag1",
+    );
+    expect(areaPath("https://web.test/talent", "/console")).toBeNull();
+    expect(areaPath("https://web.test/talent", "/talent")).toBe("/talent");
+    expect(areaPath("https://web.test/talent/trips/ag1?x=1", "/talent")).toBe(
+      "/talent/trips/ag1?x=1",
+    );
+    expect(areaPath("https://web.test/talentless", "/talent")).toBeNull();
+    expect(areaPath("not a url", "/talent")).toBeNull();
   });
 });
 

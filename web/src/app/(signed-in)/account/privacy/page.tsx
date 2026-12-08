@@ -1,7 +1,5 @@
 "use client";
 
-import Link from "next/link";
-
 import { LegalFooter } from "@/components/legal/LegalFooter";
 import { Logo } from "@/components/Logo";
 import { PrivacySettings } from "@/components/privacy/PrivacySettings";
@@ -13,10 +11,8 @@ export default function AccountPrivacyPage() {
   const { state } = useSession();
   return (
     <div className="legal">
-      <header className="landing__header">
-        <Link href="/start" aria-label="Barterly home">
-          <Logo />
-        </Link>
+      <header className="site-header">
+        <Logo href="/start" />
       </header>
       <main id="main" className="legal__main">
         {state.status === "signed-in" ? (

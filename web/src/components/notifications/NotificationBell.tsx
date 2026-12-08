@@ -4,19 +4,19 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 
+import { areaPath, useArea } from "@/components/shell/area";
 import { LoadingState } from "@/components/ui/states";
 import { api, unwrap } from "@/lib/api/client";
 import { describeError } from "@/lib/api/errors";
 import type { AppNotification } from "@/lib/api/types";
 import { formatDate } from "@/lib/format";
 
-import { consolePath } from "./links";
-
 /**
  * The bell: the unread count, and the latest few notifications in a popover. Opening
  * one marks it read and goes where it points; "See all" opens the inbox.
  */
 export function NotificationBell({ unread, onRead }: { unread: number; onRead: () => void }) {
+  const area = useArea();
   const ids = useId();
   const router = useRouter();
   const [open, setOpen] = useState(false);
@@ -57,8 +57,8 @@ export function NotificationBell({ unread, onRead }: { unread: number; onRead: (
       }
       onRead();
     }
-    const path = consolePath(item.web_url);
-    router.push(path ?? "/console/notifications");
+    const path = areaPath(item.web_url, area);
+    router.push(path ?? `${area}/notifications`);
   }
 
   return (
@@ -131,7 +131,7 @@ export function NotificationBell({ unread, onRead }: { unread: number; onRead: (
               ))}
             </ul>
           ) : null}
-          <Link href="/console/notifications" className="bell__all" onClick={() => setOpen(false)}>
+          <Link href={`${area}/notifications`} className="bell__all" onClick={() => setOpen(false)}>
             See all notifications
           </Link>
         </div>

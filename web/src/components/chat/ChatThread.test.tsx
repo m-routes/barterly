@@ -121,6 +121,34 @@ describe("ChatThread", () => {
     await waitFor(() => expect(transport.markRead).toHaveBeenLastCalledWith("c1", "3"));
   });
 
+  it("links the application to the host's page, or wherever the caller says", async () => {
+    const { transport } = fakeTransport();
+    const { unmount } = render(
+      <ChatThread conversationId="c1" transport={transport} backHref="/console/messages" />,
+    );
+    expect(await screen.findByRole("link", { name: "View application" })).toHaveAttribute(
+      "href",
+      "/console/applicants/a1",
+    );
+    unmount();
+    render(
+      <ChatThread
+        conversationId="c1"
+        transport={fakeTransport().transport}
+        backHref="/talent/messages"
+        applicationHref={(id) => `/talent/applications/${id}`}
+      />,
+    );
+    expect(await screen.findByRole("link", { name: "View application" })).toHaveAttribute(
+      "href",
+      "/talent/applications/a1",
+    );
+    expect(screen.getByRole("link", { name: "All messages" })).toHaveAttribute(
+      "href",
+      "/talent/messages",
+    );
+  });
+
   it("sends and tells the sender what was hidden", async () => {
     const user = userEvent.setup();
     const { transport } = fakeTransport();

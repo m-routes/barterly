@@ -1,5 +1,3 @@
-import Link from "next/link";
-
 import { Logo } from "@/components/Logo";
 
 import { LegalFooter } from "./LegalFooter";
@@ -19,10 +17,8 @@ export function LegalPage({
       <a href="#main" className="skip-link">
         Skip to content
       </a>
-      <header className="landing__header">
-        <Link href="/" aria-label="Barterly home">
-          <Logo />
-        </Link>
+      <header className="site-header">
+        <Logo />
       </header>
       <main id="main" className="legal__main">
         <p className="legal__draft" role="note">

@@ -63,7 +63,7 @@ describe("RequireRole", () => {
     nav.pathname = "/console";
     session.state = { status: "signed-in", user: { ...vendorUser, role: "talent" } };
     renderGuard();
-    expect(screen.getByRole("heading", { name: "The web console is for vendors" })).toBeVisible();
+    expect(screen.getByRole("heading", { name: "This page is for hosts" })).toBeVisible();
     await userEvent.setup().click(screen.getByRole("button", { name: "Go to my home" }));
     expect(nav.router.replace).toHaveBeenCalledWith("/talent");
   });
