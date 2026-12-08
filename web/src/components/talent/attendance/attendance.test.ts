@@ -25,13 +25,12 @@ import {
 import { QUIET_ZONE, qrMatrix, qrPath } from "./QrCode";
 import { deliverableFileProblem, fileKind } from "./upload";
 
-const TOKEN =
-  "BRT1.eyJ2IjoxLCJraWQiOiJrMSIsImIiOiI3ZjNjMmUxYS0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDAwMDEiLCJ0IjoiOGIwYzFkMmUtMDAwMC00MDAwLTgwMDAtMDAwMDAwMDAwMDAyIiwicCI6InAxIiwibmJmIjoxNzY1MTUyMDAwLCJleHAiOjE3NjYzNjE2MDB9.c2lnbmF0dXJlLXNpZ25hdHVyZS1zaWduYXR1cmUtc2lnbmF0dXJlLXNpZ25hdHVyZS1zaWduYXR1cmU";
+const TOKEN = `BRT1.${"fake-payload-".repeat(16)}.not-signed`;
 
 const pass = (overrides: Partial<Pass> = {}): Pass => ({
   booking_id: "b1",
   token: TOKEN,
-  code_secret: "JBSWY3DPEHPK3PXP",
+  code_secret: "FAKEFAKEFAKEFAKE",
   code_period_seconds: 300,
   code_digits: 6,
   valid_from: "2026-12-08T00:00:00Z",

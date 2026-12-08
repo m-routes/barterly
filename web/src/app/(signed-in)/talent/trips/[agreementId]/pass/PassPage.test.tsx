@@ -17,8 +17,8 @@ vi.mock("@/lib/session/session", () => ({
 const NOW = new Date("2026-12-10T06:00:00Z");
 const pass = {
   booking_id: "b1",
-  token: "BRT1.payload.signature",
-  code_secret: "JBSWY3DPEHPK3PXP",
+  token: "BRT1.test-fake-pass.not-signed",
+  code_secret: "FAKEFAKEFAKEFAKE",
   code_period_seconds: 300,
   code_digits: 6,
   valid_from: "2026-12-09T00:00:00Z",

@@ -68,8 +68,8 @@ async function mockPass(page: Page) {
     route.fulfill({
       json: {
         booking_id: BOOKING,
-        token: "BRT1.eyJ2IjoxfQ.c2lnbmF0dXJl",
-        code_secret: "JBSWY3DPEHPK3PXP",
+        token: "BRT1.e2e-fake-pass.not-signed",
+        code_secret: "FAKEFAKEFAKEFAKE",
         code_period_seconds: 300,
         code_digits: 6,
         valid_from: new Date(now - 3600_000).toISOString(),
