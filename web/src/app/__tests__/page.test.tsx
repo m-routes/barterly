@@ -33,6 +33,10 @@ describe("Traveller landing page", () => {
     expect(within(nav).getByRole("link", { name: "Sign in" })).toHaveAttribute("href", "/login");
     expect(within(nav).getByRole("link", { name: "For hosts" })).toHaveAttribute("href", "/hosts");
     expect(screen.getByRole("link", { name: "Find gigs" })).toHaveAttribute("href", "/talent/gigs");
+    expect(screen.getByRole("link", { name: "Post a gig" })).toHaveAttribute(
+      "href",
+      "/console/gigs/new",
+    );
     const findAGig = screen.getAllByRole("link", { name: "Find a gig" });
     expect(findAGig).toHaveLength(2);
     findAGig.forEach((link) => expect(link).toHaveAttribute("href", "/talent/gigs"));
@@ -40,7 +44,10 @@ describe("Traveller landing page", () => {
       "href",
       "#sample",
     );
-    expect(screen.getByRole("link", { name: /post a gig/i })).toHaveAttribute("href", "/hosts");
+    expect(screen.getByRole("link", { name: /run a stay or café/i })).toHaveAttribute(
+      "href",
+      "/hosts",
+    );
   });
 
   it("links every place, and each season stay, to that city's gigs", () => {

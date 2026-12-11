@@ -131,9 +131,14 @@ export default function TravellerLanding() {
             </li>
           </ul>
         </nav>
-        <Link href={GIG_SEARCH} className="travel__button travel__button--white travel__cta">
-          Find gigs <span aria-hidden="true">→</span>
-        </Link>
+        <div className="travel__cta">
+          <Link href="/console/gigs/new" className="travel__button travel__button--outline">
+            Post a gig
+          </Link>
+          <Link href={GIG_SEARCH} className="travel__button travel__button--white">
+            Find gigs <span aria-hidden="true">→</span>
+          </Link>
+        </div>
       </header>
 
       <main id="main">

@@ -9,6 +9,14 @@ test("traveller landing sends a signed-out visitor to sign in, then to gigs", as
   await expect(page).toHaveURL(/\/login\?next=%2Ftalent%2Fgigs%3Fcity%3DGoa$/);
 });
 
+test("the traveller landing's Post a gig asks a signed-out host to sign in first", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByRole("banner").getByRole("link", { name: "Post a gig" }).click();
+  await expect(page).toHaveURL(/\/login\?next=%2Fconsole%2Fgigs%2Fnew$/);
+});
+
 test("the two landings link to each other", async ({ page }) => {
   await page.goto("/");
   await page
