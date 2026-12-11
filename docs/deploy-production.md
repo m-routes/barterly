@@ -19,22 +19,15 @@ Background: [release.md](release.md) and [edge.md](edge.md). Tick-list:
 - GitHub `production` has required reviewers. Staging and production `WEB_URL` point
   at run.app.
 
-## Step 0: decide the domain (blocker)
+## Step 0: the domain
 
-`barterly.in` currently resolves to `160.153.0.18`, which isn't Google: it's
-someone's existing site or parking page, and `api.barterly.in` doesn't resolve at
-all. The edge, the production app build (`mobile/env/production.json` →
-`https://api.barterly.in`) and the CSP all assume you control `barterly.in`'s DNS.
+The domain is **barterly.shop** (bought 1 Dec 2026). Verify the registrar's email
+before the deadline it shows, or the registrar suspends the domain. The edge, the
+production app build (`mobile/env/production.json` → `https://api.barterly.shop`) and
+the CSP all use it.
 
-- **You own it:** carry on. You'll change its A records in step 4. The current site
-  at `160.153.0.18` goes away then.
-- **You don't own it, or want another domain:** replace `barterly.in` everywhere in:
-  - `infra/terraform/envs/*/terraform.tfvars`;
-  - `mobile/env/production.json` and the production default in
-    `mobile/lib/src/config/env.dart`;
-  - the `MEDIA_CDN_ORIGINS` variable (below).
-
-  Then rebuild the app.
+Hosts: `barterly.shop` (web, canonical), `www.barterly.shop` (redirects),
+`api.barterly.shop` (API), `media.barterly.shop` (media CDN).
 
 ```bash
 export PROJECT_ID=project-19c38b75-2d9e-4394-ae1
@@ -156,9 +149,9 @@ curl -fsS "https://barterly-api-staging-430344535597.asia-south1.run.app/api/v1/
 `infra/terraform/envs/production/terraform.tfvars`, keeping your current values:
 
 ```hcl
-api_domains   = ["api.barterly.in"]
-web_domains   = ["barterly.in", "www.barterly.in"]
-media_domain  = "media.barterly.in"
+api_domains   = ["api.barterly.shop"]
+web_domains   = ["barterly.shop", "www.barterly.shop"]
+media_domain  = "media.barterly.shop"
 edge_enabled  = true
 armor_preview = true    # log-only for the first days
 alert_emails  = ["you@yourdomain"]
@@ -175,7 +168,7 @@ cd -
 
 ### 4b. DNS (at your registrar)
 
-Make A records for `barterly.in`, `www`, `api` and `media` point at `edge_ip`, and
+Make A records for `barterly.shop`, `www`, `api` and `media` point at `edge_ip`, and
 remove any old A/AAAA records for those names. Add `CAA 0 issue "pki.goog"` if the
 zone has CAA records. Then wait for the certificate (15–60 minutes):
 
@@ -196,19 +189,19 @@ infra/scripts/set-cdn-key.sh production
 Check it:
 
 ```bash
-curl -s -o /dev/null -w '%{http_code}\n' https://media.barterly.in/anything   # must be 403
-curl -sI https://api.barterly.in/api/v1/health/ | head -1                       # HTTP/2 200
-curl -sI http://barterly.in | grep -i location                                  # https://barterly.in/
+curl -s -o /dev/null -w '%{http_code}\n' https://media.barterly.shop/anything   # must be 403
+curl -sI https://api.barterly.shop/api/v1/health/ | head -1                       # HTTP/2 200
+curl -sI http://barterly.shop | grep -i location                                  # https://barterly.shop/
 ```
 
 ## Step 5: GitHub settings for the production deploy
 
 ```bash
 R=m-routes/barterly
-gh variable set WEB_URL        --repo $R --env production --body https://barterly.in
-gh variable set PUBLIC_API_URL --repo $R --env production --body https://api.barterly.in
-gh variable set PUBLIC_WEB_URL --repo $R --env production --body https://barterly.in
-gh variable set MEDIA_CDN_ORIGINS --repo $R --body "https://media.barterly.in,https://media.staging.barterly.in"
+gh variable set WEB_URL        --repo $R --env production --body https://barterly.shop
+gh variable set PUBLIC_API_URL --repo $R --env production --body https://api.barterly.shop
+gh variable set PUBLIC_WEB_URL --repo $R --env production --body https://barterly.shop
+gh variable set MEDIA_CDN_ORIGINS --repo $R --body "https://media.barterly.shop,https://media.staging.barterly.shop"
 gh label create breaking --repo $R; gh label create feature --repo $R; gh label create security --repo $R; gh label create skip-changelog --repo $R
 ```
 
@@ -296,8 +289,8 @@ Still needed from you, in order:
    - Data safety and the App Store labels ([store-privacy.md](store-privacy.md));
    - content rating, target audience 18+;
    - app access (a reviewer test number);
-   - privacy policy `https://barterly.in/legal/privacy` and account deletion
-     `https://barterly.in/account/privacy`.
+   - privacy policy `https://barterly.shop/legal/privacy` and account deletion
+     `https://barterly.shop/account/privacy`.
 
    Then closed testing (12+ testers for 14 days if it's a personal account), then the
    staged rollout ([release.md](release.md#staged-rollout)).
@@ -309,4 +302,4 @@ Still needed from you, in order:
    - privacy labels and review notes, then a phased release.
 
 The app's production API URL only works after step 4 (DNS and certificate). Don't
-release a production build before `https://api.barterly.in/api/v1/health/` answers.
+release a production build before `https://api.barterly.shop/api/v1/health/` answers.

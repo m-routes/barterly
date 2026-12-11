@@ -108,10 +108,10 @@ infra/scripts/set-secrets.sh production
 | `GCP_PROJECT_NUMBER` | `terraform output` → `environment.project_number` |
 | `GCP_WIF_PROVIDER` | `terraform output workload_identity_provider_name` (shared) |
 | `GCP_DEPLOY_SA` | `terraform output` → `environment.deploy_service_account` |
-| `WEB_URL` | The canonical web domain (`https://barterly.in`), or `environment.web_run_url` without one |
+| `WEB_URL` | The canonical web domain (`https://barterly.shop`), or `environment.web_run_url` without one |
 | `PUBLIC_API_URL`, `PUBLIC_WEB_URL` | The custom domains: the deploy checks the release through the load balancer too |
 
-And one **repository** variable: `MEDIA_CDN_ORIGINS`, every environment's media CDN origin, comma separated (`https://media.barterly.in,https://media.staging.barterly.in`). The web image is built once, so its CSP lists both.
+And one **repository** variable: `MEDIA_CDN_ORIGINS`, every environment's media CDN origin, comma separated (`https://media.barterly.shop,https://media.staging.barterly.shop`). The web image is built once, so its CSP lists both.
 
 Protect `main`: require a pull request (0 approvals, since GitHub doesn't let you approve your own PR), require conversation resolution, block force-pushes and deletion, and include administrators.
 

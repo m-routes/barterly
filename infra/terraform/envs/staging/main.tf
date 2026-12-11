@@ -45,6 +45,7 @@ module "environment" {
 
   # docs/edge.md: load balancer, TLS, Cloud Armor, CDN.
   edge_enabled              = var.edge_enabled
+  domains_live              = var.domains_live
   media_domain              = var.media_domain
   media_cdn_signing_enabled = var.media_cdn_signing_enabled
   armor_preview             = var.armor_preview
