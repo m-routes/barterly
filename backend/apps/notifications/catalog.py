@@ -119,6 +119,7 @@ FEATURED: tuple[EventType, ...] = (
         configurable=False,
         aliases=("money.payout_account_changed",),
     ),
+    EventType("support.replied", "Support replied", "सहायता टीम का जवाब"),
     EventType(OTHER, "Other updates", "अन्य अपडेट", defaults=frozenset({C.IN_APP})),
 )
 BY_KEY = {t.key: t for t in FEATURED}
@@ -202,6 +203,8 @@ def _app_path(kind: str, payload: dict) -> str:
     application = payload.get("application_id", "")
     agreement = payload.get("agreement_id", "")
     conversation = payload.get("conversation_id", "")
+    if _ticket(kind, payload):
+        return f"/profile/help/{_ticket(kind, payload)}"
     if kind == "chat.message" and conversation:
         return f"/trips/chat/{conversation}"
     if agreement or kind.startswith(("agreement.", "booking.", "money.", "attendance.")):
@@ -221,6 +224,8 @@ def _vendor_web_path(kind: str, payload: dict) -> str:
     application = payload.get("application_id", "")
     agreement = payload.get("agreement_id", "")
     conversation = payload.get("conversation_id", "")
+    if _ticket(kind, payload):
+        return f"/account/help/{_ticket(kind, payload)}"
     if kind == "chat.message" and conversation:
         return f"/console/messages/{conversation}"
     if agreement or kind.startswith(("agreement.", "booking.", "money.", "attendance.")):
@@ -240,6 +245,8 @@ def _talent_web_path(kind: str, payload: dict) -> str:
     application = payload.get("application_id", "")
     agreement = payload.get("agreement_id", "")
     conversation = payload.get("conversation_id", "")
+    if _ticket(kind, payload):
+        return f"/account/help/{_ticket(kind, payload)}"
     if kind == "chat.message" and conversation:
         return f"/talent/messages/{conversation}"
     if kind.startswith("money.payout"):
@@ -253,6 +260,11 @@ def _talent_web_path(kind: str, payload: dict) -> str:
     if application:
         return f"/talent/applications/{application}"
     return "/talent"
+
+
+def _ticket(kind: str, payload: dict) -> str:
+    """The support ticket a support notification is about, or "" for any other kind."""
+    return str(payload.get("ticket_id", "")) if kind.startswith("support.") else ""
 
 
 def _about_an_offer(kind: str) -> bool:
