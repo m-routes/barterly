@@ -1,0 +1,95 @@
+/* Talent wallet: balances, payout account and history. */
+
+.wallet-balance {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.wallet-balance__label {
+  margin: 0;
+  color: var(--color-ink-muted);
+}
+
+.wallet-balance__amount {
+  margin: 0;
+  font-size: var(--text-2xl);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.wallet-lines {
+  display: grid;
+  gap: var(--space-2);
+  margin: var(--space-3) 0 0;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-border);
+}
+
+.wallet-lines__row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.wallet-lines__row dt {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.wallet-lines__row dd {
+  margin: 0;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.wallet-account {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.wallet-account__method {
+  font-weight: 600;
+}
+
+.wallet-form__title {
+  font-size: var(--text-base);
+  font-weight: 600;
+}
+
+.wallet .actions-row--start {
+  justify-content: flex-start;
+}
+
+.wallet-history {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wallet-entry {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.wallet-entry__text {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.wallet-entry__title {
+  font-weight: 600;
+}
+
+.wallet-entry__amount {
+  font-weight: 600;
+  white-space: nowrap;
+}

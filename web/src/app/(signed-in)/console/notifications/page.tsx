@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-import { NotificationInbox } from "./NotificationInbox";
+import { NotificationInbox } from "@/components/notifications/NotificationInbox";
 
 export const metadata: Metadata = { title: "Notifications · Barterly" };
 

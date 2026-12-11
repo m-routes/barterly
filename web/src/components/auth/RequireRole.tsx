@@ -16,9 +16,8 @@ const FORBIDDEN_COPY: Record<Role, { title: string; description: string }> = {
     description: "Your account is a vendor account. Your vendor console has everything you need.",
   },
   talent: {
-    title: "The web console is for vendors",
-    description:
-      "Your account is a talent account. Find and apply to gigs in the Barterly app on your phone.",
+    title: "This page is for hosts",
+    description: "Your account is a talent account. Your talent pages have everything you need.",
   },
   admin: {
     title: "Admins use the admin console",

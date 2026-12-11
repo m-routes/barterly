@@ -1,6 +1,7 @@
 from datetime import timedelta
 
 import pytest
+from django.conf import settings
 from django.test import Client
 from django.urls import reverse
 from django.utils import timezone
@@ -8,6 +9,7 @@ from rest_framework.test import APIClient
 
 from apps.accounts.tests.factories import AdminUserFactory, TalentFactory, VendorFactory
 from apps.common.models import AuditLog
+from apps.notifications.catalog import links
 from apps.notifications.models import Notification
 from apps.support import services
 from apps.support.models import CannedResponse, Priority, Ticket, TicketStatus
@@ -223,3 +225,11 @@ class TestPrivacy:
         ticket = Ticket.objects.get()
         assert ticket.subject == "[deleted]"
         assert set(ticket.messages.values_list("body", flat=True)) == {"[deleted]"}
+
+
+@pytest.mark.parametrize("side", ["vendor", "talent"])
+def test_support_notifications_link_to_the_ticket_in_app_and_on_the_web(side):
+    app, web = links("support.replied", side, {"ticket_id": "t-123"})
+    assert app == "/profile/help/t-123"
+    assert web.endswith("/account/help/t-123")
+    assert web.startswith(settings.WEB_APP_URL.rstrip("/"))

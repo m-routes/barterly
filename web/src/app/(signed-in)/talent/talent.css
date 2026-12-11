@@ -1,0 +1,32 @@
+/* Talent home: the next-step cards. */
+
+.talent-steps {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.panel.talent-steps__link {
+  display: grid;
+  align-content: start;
+  gap: var(--space-1);
+  height: 100%;
+  color: var(--color-ink);
+  text-decoration: none;
+}
+
+.talent-steps__link span {
+  color: var(--color-ink-muted);
+}
+
+.talent-steps__link:hover strong {
+  text-decoration: underline;
+}
+
+@media (min-width: 40rem) {
+  .talent-steps {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

@@ -2,29 +2,38 @@
  * Barterly design tokens and base styles. Mobile first: base rules are for phones,
  * min-width queries add the larger layouts.
  *
+ * Theme: warm light ground, coral accent, lavender and pastel highlights, bold headings.
  * Contrast (WCAG 2.1 AA; text needs 4.5:1, control borders 3:1), on --color-ground:
- *   ink 14.0 · ink-muted 6.1 · accent 6.1 · danger 6.9 · field border 3.6
- *   white on accent 6.4 · accent on accent-soft 5.4 · ground on ink (toasts) 14.0
+ *   ink 14.0 · ink-muted 6.1 · accent 4.95 · accent-hover 6.4 · danger 6.9 · field border 3.6
+ *   white on accent 5.2 · accent on accent-soft 4.6 · accent on surface-sunken 4.5
+ *   ground on ink (toasts) 14.0
+ * --color-coral-bright and --color-lavender are decoration only: never text, never the
+ * only sign of a state.
  */
 
 :root {
   /* Brand */
   --color-ground: #fbf8f3;
   --color-ink: #1f2a24;
-  --color-accent: #0f6b5c;
+  --color-accent: #c0402a;
 
   /* Derived */
   --color-surface: #ffffff;
   --color-surface-sunken: #f3eee5;
   --color-ink-muted: #56615a;
-  --color-accent-hover: #0b5649;
-  --color-accent-soft: #e2efeb;
+  --color-accent-hover: #a3361f;
+  --color-accent-soft: #fdeeea;
   --color-on-accent: #ffffff;
   --color-border: #e3dccf; /* decorative dividers only */
   --color-border-strong: #7e847b; /* form controls: 3:1 against ground and surface */
   --color-danger: #a4262c;
   --color-danger-soft: #fbeaea;
-  --color-focus: #0f6b5c;
+  --color-focus: #c0402a;
+
+  /* Decoration (see the note above) */
+  --color-coral-bright: #f07a62;
+  --color-lavender: #e4dcfb;
+  --color-pink: #fdf1ee;
 
   /* Type */
   --font-heading: "Space Grotesk", system-ui, sans-serif;
@@ -82,8 +91,9 @@ h1,
 h2,
 h3 {
   font-family: var(--font-heading);
+  font-weight: 700;
   line-height: 1.15;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
   margin: 0;
 }
 
@@ -162,6 +172,18 @@ a {
   font-size: var(--text-lg);
 }
 
+/* ---------- Site header (legal and account pages) ---------- */
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: var(--space-3) var(--space-4);
+}
+
 /* ---------- Buttons ---------- */
 
 .button {
@@ -172,7 +194,7 @@ a {
   min-height: var(--touch-target);
   padding: 0 var(--space-5);
   border: 2px solid transparent;
-  border-radius: 999px;
+  border-radius: var(--radius-sm);
   font: inherit;
   font-weight: 600;
   text-decoration: none;
@@ -505,129 +527,6 @@ a {
   gap: var(--space-2);
 }
 
-/* ---------- Landing ---------- */
-
-.landing__header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-4);
-  max-width: 72rem;
-  margin: 0 auto;
-  padding: var(--space-3) var(--space-4);
-}
-
-.hero {
-  max-width: 72rem;
-  margin: 0 auto;
-  padding: var(--space-7) var(--space-4) var(--space-6);
-  display: grid;
-  gap: var(--space-4);
-}
-
-.hero__eyebrow {
-  color: var(--color-accent);
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  font-size: var(--text-sm);
-}
-
-.hero__title {
-  font-size: var(--text-3xl);
-  max-width: 18ch;
-}
-
-.hero__lead {
-  font-size: var(--text-lg);
-  color: var(--color-ink-muted);
-  max-width: 38rem;
-}
-
-.hero__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3);
-  margin-top: var(--space-2);
-}
-
-.landing__section {
-  max-width: 72rem;
-  margin: 0 auto;
-  padding: var(--space-6) var(--space-4);
-}
-
-.section-title {
-  font-size: var(--text-2xl);
-  margin-bottom: var(--space-5);
-}
-
-.steps {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: var(--space-4);
-}
-
-.steps__item {
-  display: grid;
-  gap: var(--space-2);
-  padding: var(--space-5);
-  background: var(--color-surface);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-card);
-}
-
-.steps__number {
-  display: grid;
-  place-items: center;
-  width: 2.25rem;
-  height: 2.25rem;
-  border-radius: 50%;
-  background: var(--color-accent-soft);
-  color: var(--color-accent);
-  font-family: var(--font-heading);
-  font-weight: 700;
-}
-
-.steps__title {
-  font-size: var(--text-lg);
-}
-
-.steps__text {
-  color: var(--color-ink-muted);
-}
-
-.pay-models {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: var(--space-3);
-}
-
-.pay-models__item {
-  display: grid;
-  gap: var(--space-1);
-  padding: var(--space-4);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  background: var(--color-surface);
-}
-
-.pay-models__label {
-  font-family: var(--font-heading);
-}
-
-.landing__footer {
-  max-width: 72rem;
-  margin: 0 auto;
-  padding: var(--space-6) var(--space-4);
-  color: var(--color-ink-muted);
-  font-size: var(--text-sm);
-}
-
 /* ---------- Vendor console ---------- */
 
 .console {
@@ -823,11 +722,6 @@ a {
     grid-template-columns: 1fr 1fr;
   }
 
-  .steps,
-  .pay-models {
-    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
-  }
-
   .toaster {
     left: auto;
     width: 24rem;
@@ -860,10 +754,6 @@ a {
 
   .console__main {
     padding: var(--space-6) var(--space-6) var(--space-8);
-  }
-
-  .hero {
-    padding-top: var(--space-8);
   }
 }
 

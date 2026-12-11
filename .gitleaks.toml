@@ -14,3 +14,11 @@ paths = [
   '''web/src/lib/api/schema\.d\.ts''',
   '''(^|/)(package-lock\.json|uv\.lock|pubspec\.lock)$''',
 ]
+# Exact test fixtures only, anchored to the whole secret: the fake check-in pass token
+# ("BRT1." + base64 of {"v":1} + "." + base64 of "signature") and the RFC 6238 example
+# TOTP secret, once in web/e2e/talent-attendance.spec.ts (commit 147c6cb, PR #49).
+# The fixtures now use obviously fake values; these stay because history is kept.
+regexes = [
+  '''^BRT1\.eyJ2IjoxfQ\.c2lnbmF0dXJl$''',
+  '''^JBSWY3DPEHPK3PXP$''',
+]

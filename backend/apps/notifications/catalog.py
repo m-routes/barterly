@@ -192,38 +192,79 @@ def _web(path: str) -> str:
 
 
 def links(kind: str, side: str, payload: dict) -> tuple[str, str]:
-    """(mobile app route, web console URL) for this person. Hosts use the web console;
-    talent use the app (their web link points at the same page for completeness)."""
+    """(mobile app route, web URL) for this person. Hosts land in the vendor console,
+    talent in the talent pages of the web (/talent/...), which mirror the app."""
+    app = _app_path(kind, payload)
+    web = _talent_web_path(kind, payload) if side == "talent" else _vendor_web_path(kind, payload)
+    return app, _web(web)
+
+
+def _app_path(kind: str, payload: dict) -> str:
     application = payload.get("application_id", "")
     agreement = payload.get("agreement_id", "")
     conversation = payload.get("conversation_id", "")
-    if kind.startswith("support.") and payload.get("ticket_id"):
-        ticket = payload["ticket_id"]
-        return f"/profile/help/{ticket}", _web(f"/account/help/{ticket}")
+    if _ticket(kind, payload):
+        return f"/profile/help/{_ticket(kind, payload)}"
     if kind == "chat.message" and conversation:
-        return f"/trips/chat/{conversation}", _web(f"/console/messages/{conversation}")
+        return f"/trips/chat/{conversation}"
     if agreement or kind.startswith(("agreement.", "booking.", "money.", "attendance.")):
-        if agreement:
-            return f"/trips/agreement/{agreement}", _web(f"/console/agreements/{agreement}")
-        return "/trips", _web("/console/agreements")
-    if kind.startswith("billing."):
-        return "/trips", _web("/console/billing")
-    if kind.startswith("reviews."):
-        return "/trips", _web("/console/agreements")
-    if kind.startswith("deliverables."):
-        return "/trips", _web("/console/content")
-    if kind.startswith("money.payout"):
-        return "/trips", _web("/talent")  # no wallet screen yet
+        return f"/trips/agreement/{agreement}" if agreement else "/trips"
+    if kind.startswith(("billing.", "reviews.", "deliverables.")):
+        return "/trips"
     if kind == "gigs.search_alert":
-        return "/discover", _web("/talent")
+        return "/discover"
     if application:
-        app = (
-            f"/trips/offer/{application}"
-            if _about_an_offer(kind)
-            else f"/trips/application/{application}"
-        )
-        return app, _web(f"/console/applicants/{application}")
-    return "/trips", _web("/console")
+        if _about_an_offer(kind):
+            return f"/trips/offer/{application}"
+        return f"/trips/application/{application}"
+    return "/trips"
+
+
+def _vendor_web_path(kind: str, payload: dict) -> str:
+    application = payload.get("application_id", "")
+    agreement = payload.get("agreement_id", "")
+    conversation = payload.get("conversation_id", "")
+    if _ticket(kind, payload):
+        return f"/account/help/{_ticket(kind, payload)}"
+    if kind == "chat.message" and conversation:
+        return f"/console/messages/{conversation}"
+    if agreement or kind.startswith(("agreement.", "booking.", "money.", "attendance.")):
+        return f"/console/agreements/{agreement}" if agreement else "/console/agreements"
+    if kind.startswith("billing."):
+        return "/console/billing"
+    if kind.startswith("reviews."):
+        return "/console/agreements"
+    if kind.startswith("deliverables."):
+        return "/console/content"
+    if application:
+        return f"/console/applicants/{application}"
+    return "/console"
+
+
+def _talent_web_path(kind: str, payload: dict) -> str:
+    application = payload.get("application_id", "")
+    agreement = payload.get("agreement_id", "")
+    conversation = payload.get("conversation_id", "")
+    if _ticket(kind, payload):
+        return f"/account/help/{_ticket(kind, payload)}"
+    if kind == "chat.message" and conversation:
+        return f"/talent/messages/{conversation}"
+    if kind.startswith("money.payout"):
+        return "/talent/wallet"
+    if agreement or kind.startswith(("agreement.", "booking.", "money.", "attendance.")):
+        return f"/talent/trips/{agreement}" if agreement else "/talent/trips"
+    if kind.startswith(("reviews.", "deliverables.")):
+        return "/talent/trips"
+    if kind == "gigs.search_alert":
+        return "/talent/gigs"
+    if application:
+        return f"/talent/applications/{application}"
+    return "/talent"
+
+
+def _ticket(kind: str, payload: dict) -> str:
+    """The support ticket a support notification is about, or "" for any other kind."""
+    return str(payload.get("ticket_id", "")) if kind.startswith("support.") else ""
 
 
 def _about_an_offer(kind: str) -> bool:

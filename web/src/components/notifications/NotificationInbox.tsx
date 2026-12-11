@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 
+import { areaPath, useArea } from "@/components/shell/area";
 import { Button } from "@/components/ui/Button";
 import { Chip } from "@/components/ui/StatusChip";
 import { EmptyState, ErrorState, LoadingState } from "@/components/ui/states";
@@ -13,10 +14,9 @@ import type { AppNotification } from "@/lib/api/types";
 import { formatDate } from "@/lib/format";
 import { useLoad } from "@/lib/hooks/useLoad";
 
-import { consolePath } from "./links";
-
 /** Everything Barterly told you, newest first. Opening one marks it read. */
 export function NotificationInbox() {
+  const area = useArea();
   const router = useRouter();
   const { state, reload, setData } = useLoad(
     () => unwrap(api.GET("/api/v1/notifications/", { params: { query: { page_size: 50 } } })),
@@ -37,7 +37,7 @@ export function NotificationInbox() {
         // Reading it matters more than marking it.
       }
     }
-    const path = consolePath(item.web_url);
+    const path = areaPath(item.web_url, area);
     if (path) router.push(path);
     else void reload();
   }
@@ -61,7 +61,7 @@ export function NotificationInbox() {
       <header className="page__header">
         <div className="page__title-row">
           <h1 className="page__title">Notifications</h1>
-          <Link href="/console/notifications/settings" className="button button--ghost">
+          <Link href={`${area}/notifications/settings`} className="button button--ghost">
             Settings
           </Link>
         </div>

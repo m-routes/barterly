@@ -14,7 +14,8 @@ const spaceGrotesk = Space_Grotesk({
 
 export const metadata: Metadata = {
   title: "Barterly",
-  description: "Barterly vendor console: find talent for your stay, café or tour.",
+  description:
+    "Barterly: trade skills for stays across India, and find talent for your stay, café or tour.",
 };
 
 export const viewport: Viewport = {

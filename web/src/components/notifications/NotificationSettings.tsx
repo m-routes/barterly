@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 
+import { useArea } from "@/components/shell/area";
 import { Button } from "@/components/ui/Button";
 import { FormError, SelectField, TextField } from "@/components/ui/fields";
 import { ErrorState, LoadingState } from "@/components/ui/states";
@@ -51,6 +52,7 @@ function SettingsForm({
   initial: NotificationPreferences;
   onSaved: (saved: NotificationPreferences) => void;
 }) {
+  const area = useArea();
   const [prefs, setPrefs] = useState(initial);
   const [changes, setChanges] = useState<Change[]>([]);
   const [busy, setBusy] = useState(false);
@@ -104,7 +106,7 @@ function SettingsForm({
   return (
     <form className="page page--narrow" onSubmit={(e) => void save(e)} noValidate>
       <header className="page__header">
-        <Link href="/console/notifications" className="back-link">
+        <Link href={`${area}/notifications`} className="back-link">
           Notifications
         </Link>
         <h1 className="page__title">Notification settings</h1>

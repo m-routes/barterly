@@ -1,0 +1,86 @@
+/* Talent trips: the offer, trips list and agreement pages. */
+
+.trip-section__title {
+  font-size: var(--text-lg);
+  font-weight: 600;
+}
+
+.trip-links {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.trip-links__link {
+  display: grid;
+  gap: var(--space-1);
+  min-height: var(--touch-target);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  color: var(--color-ink);
+  text-decoration: none;
+}
+
+.trip-links__link span {
+  color: var(--color-ink-muted);
+  font-size: var(--text-sm);
+}
+
+.trip-links__link:hover strong,
+.trip-links__link:focus-visible strong {
+  text-decoration: underline;
+}
+
+@media (min-width: 40rem) {
+  .trip-links {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.trip-quote {
+  margin: 0;
+  padding: var(--space-2) var(--space-4);
+  border-left: 3px solid var(--color-accent);
+  overflow-wrap: anywhere;
+}
+
+.trip-quote p {
+  margin: 0;
+  font-style: italic;
+}
+
+.trip-quote footer {
+  color: var(--color-ink-muted);
+  font-size: var(--text-sm);
+}
+
+.trip-details > summary {
+  min-height: var(--touch-target);
+  display: flex;
+  align-items: center;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.trip-details[open] > summary {
+  margin-bottom: var(--space-3);
+}
+
+.trip-history {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding-left: var(--space-5, 1.25rem);
+}
+
+.trip-cancel {
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-border);
+}
+
+.summary dd a {
+  overflow-wrap: anywhere;
+}

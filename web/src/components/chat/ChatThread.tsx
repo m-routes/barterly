@@ -159,11 +159,14 @@ export function ChatThread({
   conversationId,
   transport = defaultTransport(),
   backHref,
+  applicationHref = (id) => `/console/applicants/${id}`,
   embedded = false,
 }: {
   conversationId: string;
   transport?: ChatTransport;
   backHref: string;
+  /** Where "View application" goes: the host's applicant page unless given (talent pass their own). */
+  applicationHref?: (applicationId: string) => string;
   /** Inside another screen (the applicant drawer): no page frame or back link. */
   embedded?: boolean;
 }) {
@@ -307,7 +310,7 @@ export function ChatThread({
         {embedded ? null : (
           <p className="page__lead">
             About {c.gig_title} ·{" "}
-            <Link href={`/console/applicants/${c.application}`}>View application</Link>
+            <Link href={applicationHref(c.application)}>View application</Link>
           </p>
         )}
         <div className="chat__actions">

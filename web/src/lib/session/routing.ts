@@ -10,7 +10,7 @@ export function homeFor(
     case "vendor":
       return user.profile_complete ? "/console" : "/onboarding/vendor";
     case "talent":
-      return "/talent";
+      return user.profile_complete ? "/talent" : "/onboarding/talent";
     case "admin":
       // Admins work in the Django admin; the console explains that to them.
       return "/console";
@@ -27,7 +27,7 @@ export type Access =
  *
  * - No role yet: they pick one first.
  * - Wrong role: forbidden (the page explains, rather than bouncing them around).
- * - A vendor page that needs a complete profile sends them to finish it.
+ * - A page that needs a complete profile sends them to finish it.
  */
 export function accessFor(
   user: Pick<User, "role" | "profile_complete"> & { needs_consent?: boolean },

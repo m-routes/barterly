@@ -6,6 +6,8 @@ export type User = Schemas["User"];
 export type Role = Schemas["UserRoleEnum"];
 export type SelfServiceRole = Schemas["ChooseRoleRoleEnum"];
 export type VendorProfile = Schemas["VendorProfile"];
+export type TalentProfile = Schemas["TalentProfile"];
+export type TalentType = Schemas["TalentTypeEnum"];
 export type BusinessType = Schemas["BusinessTypeEnum"];
 export type IndianState = Schemas["StateEnum"];
 
