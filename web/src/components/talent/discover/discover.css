@@ -11,6 +11,11 @@
   min-width: 0;
 }
 
+.discover-search input {
+  border-radius: 999px;
+  padding-inline: var(--space-4);
+}
+
 .discover-bar {
   display: flex;
   flex-wrap: wrap;
@@ -50,15 +55,43 @@
 
 .gig-card {
   display: grid;
-  gap: var(--space-2);
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  align-items: start;
+  gap: var(--space-3);
   height: 100%;
-  padding: var(--space-4);
+  padding: var(--space-3);
   border: 1px solid var(--color-border);
-  border-radius: 16px;
+  border-radius: 20px;
   background: var(--color-surface);
   color: var(--color-ink);
   text-decoration: none;
   overflow-wrap: anywhere;
+  box-shadow: var(--shadow-card);
+  transition: transform 150ms ease;
+}
+
+.gig-card:hover {
+  transform: translateY(-2px);
+}
+
+/* The place's illustration (decoration: the city is also in the text). */
+.gig-card__art {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: 14px;
+}
+
+.gig-card__body {
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gig-card {
+    transition: none;
+  }
 }
 
 .gig-card:hover .gig-card__title {
@@ -74,6 +107,7 @@
   margin: 0;
   font-family: var(--font-heading);
   font-size: var(--text-lg);
+  font-weight: 500;
   line-height: 1.3;
 }
 

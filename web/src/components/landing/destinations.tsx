@@ -186,6 +186,44 @@ export function placeAt(index: number): Destination {
   return place;
 }
 
+/** Nearby places that share one of the drawn destinations' look. */
+const NEARBY: Record<string, string> = {
+  anjuna: "Goa",
+  arambol: "Goa",
+  palolem: "Goa",
+  panaji: "Goa",
+  vagator: "Goa",
+  "old manali": "Manali",
+  naggar: "Manali",
+  kasol: "Manali",
+  dharamshala: "Manali",
+  mcleodganj: "Manali",
+  tapovan: "Rishikesh",
+  haridwar: "Rishikesh",
+  udaipur: "Jaipur",
+  jodhpur: "Jaipur",
+  pushkar: "Jaipur",
+  kochi: "Varkala",
+  alleppey: "Varkala",
+  gokarna: "Hampi",
+  puducherry: "Pondicherry",
+  auroville: "Pondicherry",
+};
+
+/**
+ * The illustration for any city: its own if we drew it, a nearby one's, or else one
+ * picked from the city's name so the same city always looks the same.
+ */
+export function placeForCity(city: string | null | undefined): Destination {
+  const name = (city ?? "").trim().toLowerCase();
+  const target = NEARBY[name] ?? name;
+  const drawn = DESTINATIONS.find((d) => d.city.toLowerCase() === target.toLowerCase());
+  if (drawn) return drawn;
+  let hash = 0;
+  for (const char of name) hash = (hash * 31 + char.charCodeAt(0)) >>> 0;
+  return placeAt(hash);
+}
+
 /** A place's illustration. `id` keeps gradient ids unique when a place is drawn twice. */
 export function DestinationArt({
   place,

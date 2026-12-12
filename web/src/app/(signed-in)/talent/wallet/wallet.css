@@ -1,8 +1,11 @@
 /* Talent wallet: balances, payout account and history. */
 
-.wallet-balance {
+/* The balance card wears the landing page's warm-to-sea gradient (text stays ink:
+   muted text is 5.2:1 or better across it). */
+.panel.wallet-balance {
   display: grid;
   gap: var(--space-1);
+  background: linear-gradient(135deg, #f6dfd3, #e8eef0 55%, #d9eef4);
 }
 
 .wallet-balance__label {
@@ -12,8 +15,10 @@
 
 .wallet-balance__amount {
   margin: 0;
-  font-size: var(--text-2xl);
-  font-weight: 700;
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 6vw, 2.75rem);
+  font-weight: 400;
+  letter-spacing: -0.03em;
   overflow-wrap: anywhere;
 }
 
@@ -22,7 +27,7 @@
   gap: var(--space-2);
   margin: var(--space-3) 0 0;
   padding-top: var(--space-3);
-  border-top: 1px solid var(--color-border);
+  border-top: 1px solid rgb(32 33 30 / 0.12);
 }
 
 .wallet-lines__row {
