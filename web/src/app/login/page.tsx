@@ -3,6 +3,7 @@ import { connection } from "next/server";
 import { Suspense } from "react";
 
 import { LegalFooter } from "@/components/legal/LegalFooter";
+import { HeroMap } from "@/components/landing/maps";
 import { Logo } from "@/components/Logo";
 import { ErrorState, LoadingState } from "@/components/ui/states";
 import { firebaseWebConfig, testNumbersAllowed } from "@/lib/server/env";
@@ -43,6 +44,7 @@ export default function LoginPage({
 }) {
   return (
     <div className="auth-page">
+      <HeroMap className="auth-page__art" />
       <header className="auth-page__header">
         <Logo />
       </header>

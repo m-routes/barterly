@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 
+import { HeroMap } from "@/components/landing/maps";
 import { ErrorState, LoadingState } from "@/components/ui/states";
 import { api, unwrap } from "@/lib/api/client";
 import { describeError } from "@/lib/api/errors";
@@ -55,21 +56,27 @@ export function TalentHome() {
   const type = profile.talent_type ? TALENT_TYPE_LABELS[profile.talent_type] : null;
   return (
     <div className="page">
-      <header className="page__header">
-        <h1 className="page__title">Hi, {profile.display_name}</h1>
-        <p className="page__lead">
-          {type ? `${type} · ` : ""}
-          {profile.home_city}. <Link href="/talent/profile">Edit your profile</Link>
-        </p>
+      <header className="talent-hero">
+        <HeroMap className="talent-hero__art" />
+        <div className="talent-hero__card">
+          <h1 className="page__title">Hi, {profile.display_name}</h1>
+          <p className="page__lead">
+            {type ? `${type} · ` : ""}
+            {profile.home_city}. <Link href="/talent/profile">Edit your profile</Link>
+          </p>
+        </div>
       </header>
       <section aria-labelledby="next-title" className="stack">
         <h2 id="next-title" className="panel__title">
           What next
         </h2>
         <ul className="talent-steps">
-          {NEXT_STEPS.map((step) => (
+          {NEXT_STEPS.map((step, index) => (
             <li key={step.href}>
               <Link href={step.href} className="panel talent-steps__link">
+                <span className="talent-steps__pin" aria-hidden="true">
+                  {index + 1}
+                </span>
                 <strong>{step.title}</strong>
                 <span>{step.text}</span>
               </Link>
