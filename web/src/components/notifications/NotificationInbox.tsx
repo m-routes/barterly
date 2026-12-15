@@ -65,7 +65,6 @@ export function NotificationInbox() {
             Settings
           </Link>
         </div>
-        <p className="page__lead">New applicants, interviews, agreements, bookings and messages.</p>
       </header>
       {state.status === "loading" ? <LoadingState label="Loading notifications…" /> : null}
       {state.status === "error" ? (

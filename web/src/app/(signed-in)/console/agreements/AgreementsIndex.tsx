@@ -22,9 +22,6 @@ export function AgreementsIndex() {
     <div className="page">
       <header className="page__header">
         <h1 className="page__title">{section.label}</h1>
-        <p className="page__lead">
-          One per booking. Each is valid once both of you sign it; changes are new versions.
-        </p>
       </header>
       {state.status === "loading" ? <LoadingState label="Loading agreements…" /> : null}
       {state.status === "error" ? (

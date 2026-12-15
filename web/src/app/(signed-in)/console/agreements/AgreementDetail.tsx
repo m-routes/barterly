@@ -91,10 +91,7 @@ export function AgreementDetail({ config, phoneSignIn }: Props) {
             <Chip tone="pending">Not signed by both yet</Chip>
           )}
         </div>
-        <p className="page__lead">
-          Valid only once both of you sign the same version. A change is a new version you both sign
-          again; until then the version in force stays.
-        </p>
+        <p className="page__lead">Valid once you both sign the same version.</p>
       </header>
 
       <div className="stack">

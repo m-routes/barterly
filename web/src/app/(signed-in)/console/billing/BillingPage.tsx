@@ -68,9 +68,6 @@ export function BillingPage() {
     <div className="page page--wide">
       <header className="page__header">
         <h1 className="page__title">Billing</h1>
-        <p className="page__lead">
-          Your plan, what it lets you do, and your GST invoices. Payments go through Razorpay.
-        </p>
       </header>
       <div className="stack">
         <CurrentPlan

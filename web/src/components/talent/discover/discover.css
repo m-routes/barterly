@@ -16,6 +16,26 @@
   padding-inline: var(--space-4);
 }
 
+/* The placeholder says what to type; the label stays for screen readers. */
+.discover-search .field__label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.discover-search + .discover-bar {
+  margin-top: var(--space-3);
+}
+
+/* "More filters" sits in the chip row, so it takes the chips' size. */
+.discover-bar .button {
+  min-height: 2.5rem;
+  padding-inline: var(--space-4);
+}
+
 .discover-bar {
   display: flex;
   flex-wrap: wrap;
@@ -216,12 +236,41 @@
   gap: var(--space-1);
 }
 
+.fit-breakdown {
+  display: block;
+  padding: var(--space-2) var(--space-4);
+}
+
 .fit-breakdown summary {
   cursor: pointer;
   font-weight: 600;
   min-height: var(--touch-target);
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  list-style: none;
+}
+
+.fit-breakdown summary::-webkit-details-marker {
+  display: none;
+}
+
+.fit-breakdown summary::after {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  margin-right: var(--space-1);
+}
+
+.fit-breakdown[open] summary::after {
+  transform: rotate(-135deg);
+}
+
+.fit-breakdown[open] {
+  padding-bottom: var(--space-4);
 }
 
 .fit-breakdown__row {
