@@ -803,9 +803,10 @@ a {
   .console__sidebar {
     display: flex;
     position: sticky;
+    /* inset first: it resets top, and sticky needs top: 0 to hold. */
+    inset: auto;
     top: 0;
     height: 100dvh;
-    inset: auto;
     border-right: 1px solid var(--color-border);
   }
 

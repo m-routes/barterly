@@ -1,0 +1,248 @@
+/* The host and traveller dashboards: a grid of flat cards. Colours come from shell.css. */
+
+.dash-grid {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.dash-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.dash-card {
+  display: grid;
+  align-content: start;
+  gap: var(--space-4);
+  min-width: 0;
+  padding: var(--space-5);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--card-radius, 16px);
+}
+
+.dash-card__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.dash-card__title {
+  flex: 1;
+  font-size: 1.0625rem;
+  font-weight: 500;
+}
+
+.dash-card__more {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-target);
+  padding: 0 var(--space-2);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-accent);
+}
+
+/* The small green square behind each card's icon. */
+.dash-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 10px;
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+}
+
+/* ---------- Numbers ---------- */
+
+.dash-stat {
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.15s ease;
+}
+
+.dash-stat:hover {
+  border-color: var(--color-accent);
+}
+
+.dash-stat__label {
+  font-size: 0.9375rem;
+  color: var(--color-ink-muted);
+}
+
+.dash-stat__value {
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  font-weight: 500;
+  line-height: 1;
+}
+
+/* ---------- Lists ---------- */
+
+.dash-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+}
+
+.dash-list__item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.dash-list__item:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.dash-list__main {
+  flex: 1;
+  display: grid;
+  min-width: 0;
+}
+
+.dash-list__title {
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--color-ink);
+}
+
+a.dash-list__title {
+  text-decoration: none;
+}
+
+a.dash-list__title:hover {
+  text-decoration: underline;
+}
+
+.dash-list__meta {
+  font-size: var(--text-sm);
+  color: var(--color-ink-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dash-avatar {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: var(--color-surface-sunken);
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.dash-empty {
+  margin: 0;
+  color: var(--color-ink-muted);
+  font-size: var(--text-sm);
+}
+
+/* ---------- Profile ---------- */
+
+.dash-profile__who {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.dash-avatar--lg {
+  width: 3rem;
+  height: 3rem;
+  font-size: var(--text-lg);
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+}
+
+.dash-profile__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+/* ---------- Checklist, compact ---------- */
+
+.dash-checklist .checklist__item {
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  padding: var(--space-3) 0;
+}
+
+/* On a phone the action sits under its step; from 40rem it moves to the right. */
+.dash-checklist .checklist__item > .button {
+  min-height: 2.5rem;
+}
+
+@media (min-width: 40rem) {
+  .dash-checklist .checklist__item {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+
+  .dash-checklist .checklist__item > .button {
+    grid-column: auto;
+  }
+}
+
+.dash-checklist .checklist__mark {
+  width: 1.5rem;
+  height: 1.5rem;
+  margin: 0;
+}
+
+.dash-checklist .checklist__title {
+  font-weight: 500;
+  font-size: 0.9375rem;
+}
+
+@media (min-width: 48rem) {
+  .dash-stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .dash-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .dash-stats {
+    grid-column: 1 / -1;
+  }
+
+  .dash-checklist {
+    grid-column: span 2;
+  }
+
+  .dash-gigs,
+  .dash-wide {
+    grid-column: span 2;
+  }
+
+  .dash-full {
+    grid-column: 1 / -1;
+  }
+
+  /* Once setup is done, arrivals and stays share a row and the gigs take the next. */
+  .dash-grid:not(:has(.dash-checklist)) .dash-gigs {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dash-stat {
+    transition: none;
+  }
+}
