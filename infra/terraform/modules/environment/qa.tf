@@ -106,3 +106,14 @@ resource "google_cloud_run_v2_job" "qa" {
     google_project_iam_member.cloudsql_client,
   ]
 }
+
+# deploy.sh points the QA job at each release's image, like the migrate job, so the
+# deployer needs the same role on it. (Granted by hand on staging after the first
+# deploy failed; this keeps a rebuilt environment from failing the same way.)
+resource "google_cloud_run_v2_job_iam_member" "deploy_qa" {
+  count    = var.qa_enabled ? 1 : 0
+  name     = google_cloud_run_v2_job.qa[0].name
+  location = var.region
+  role     = "roles/run.developer"
+  member   = google_service_account.deploy.member
+}

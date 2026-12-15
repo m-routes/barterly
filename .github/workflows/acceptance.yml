@@ -26,22 +26,26 @@ permissions:
   contents: read
   id-token: write # Workload Identity: run the QA job on staging
 
-env:
-  PROJECT_ID: ${{ vars.GCP_PROJECT_ID }}
-  REGION: asia-south1
-  ACCEPTANCE_WEB_URL: ${{ vars.STAGING_WEB_URL }}
-  ACCEPTANCE_API_URL: ${{ vars.STAGING_API_URL }}
-  STAGING_API_URL: ${{ vars.STAGING_API_URL }}
-  E2E_OTP_CODE: ${{ secrets.E2E_OTP_CODE }}
-  E2E_ADMIN_PASSWORD: ${{ secrets.E2E_ADMIN_PASSWORD }}
-  E2E_FIREBASE_API_KEY: ${{ vars.E2E_FIREBASE_API_KEY }}
-  E2E_FIREBASE_AUTH_DOMAIN: ${{ vars.E2E_FIREBASE_AUTH_DOMAIN }}
-  E2E_FIREBASE_PROJECT_ID: ${{ vars.E2E_FIREBASE_PROJECT_ID }}
-  E2E_FIREBASE_APP_ID: ${{ vars.E2E_FIREBASE_APP_ID }}
-
+# Each job runs in the GitHub environment "staging": the deployer service account only
+# accepts tokens from that environment (Workload Identity, attribute.environment), and
+# the staging variables and secrets below are environment-scoped, so they're set per
+# job rather than at the top (the top level can't read environment variables).
 jobs:
   web:
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    environment: staging
+    env:
+      PROJECT_ID: ${{ vars.GCP_PROJECT_ID }}
+      REGION: asia-south1
+      ACCEPTANCE_WEB_URL: ${{ vars.STAGING_WEB_URL }}
+      ACCEPTANCE_API_URL: ${{ vars.STAGING_API_URL }}
+      STAGING_API_URL: ${{ vars.STAGING_API_URL }}
+      E2E_OTP_CODE: ${{ secrets.E2E_OTP_CODE }}
+      E2E_ADMIN_PASSWORD: ${{ secrets.E2E_ADMIN_PASSWORD }}
+      E2E_FIREBASE_API_KEY: ${{ vars.E2E_FIREBASE_API_KEY }}
+      E2E_FIREBASE_AUTH_DOMAIN: ${{ vars.E2E_FIREBASE_AUTH_DOMAIN }}
+      E2E_FIREBASE_PROJECT_ID: ${{ vars.E2E_FIREBASE_PROJECT_ID }}
+      E2E_FIREBASE_APP_ID: ${{ vars.E2E_FIREBASE_APP_ID }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
@@ -80,6 +84,19 @@ jobs:
   android:
     needs: web
     if: always() && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
+    environment: staging
+    env:
+      PROJECT_ID: ${{ vars.GCP_PROJECT_ID }}
+      REGION: asia-south1
+      ACCEPTANCE_WEB_URL: ${{ vars.STAGING_WEB_URL }}
+      ACCEPTANCE_API_URL: ${{ vars.STAGING_API_URL }}
+      STAGING_API_URL: ${{ vars.STAGING_API_URL }}
+      E2E_OTP_CODE: ${{ secrets.E2E_OTP_CODE }}
+      E2E_ADMIN_PASSWORD: ${{ secrets.E2E_ADMIN_PASSWORD }}
+      E2E_FIREBASE_API_KEY: ${{ vars.E2E_FIREBASE_API_KEY }}
+      E2E_FIREBASE_AUTH_DOMAIN: ${{ vars.E2E_FIREBASE_AUTH_DOMAIN }}
+      E2E_FIREBASE_PROJECT_ID: ${{ vars.E2E_FIREBASE_PROJECT_ID }}
+      E2E_FIREBASE_APP_ID: ${{ vars.E2E_FIREBASE_APP_ID }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
     strategy:
@@ -138,6 +155,19 @@ jobs:
   ios:
     needs: android
     if: always() && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
+    environment: staging
+    env:
+      PROJECT_ID: ${{ vars.GCP_PROJECT_ID }}
+      REGION: asia-south1
+      ACCEPTANCE_WEB_URL: ${{ vars.STAGING_WEB_URL }}
+      ACCEPTANCE_API_URL: ${{ vars.STAGING_API_URL }}
+      STAGING_API_URL: ${{ vars.STAGING_API_URL }}
+      E2E_OTP_CODE: ${{ secrets.E2E_OTP_CODE }}
+      E2E_ADMIN_PASSWORD: ${{ secrets.E2E_ADMIN_PASSWORD }}
+      E2E_FIREBASE_API_KEY: ${{ vars.E2E_FIREBASE_API_KEY }}
+      E2E_FIREBASE_AUTH_DOMAIN: ${{ vars.E2E_FIREBASE_AUTH_DOMAIN }}
+      E2E_FIREBASE_PROJECT_ID: ${{ vars.E2E_FIREBASE_PROJECT_ID }}
+      E2E_FIREBASE_APP_ID: ${{ vars.E2E_FIREBASE_APP_ID }}
     runs-on: macos-15
     timeout-minutes: 60
     defaults:
