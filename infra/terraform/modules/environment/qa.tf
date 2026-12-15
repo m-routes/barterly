@@ -106,3 +106,13 @@ resource "google_cloud_run_v2_job" "qa" {
     google_project_iam_member.cloudsql_client,
   ]
 }
+
+# deploy.sh moves the QA job to each release's image (and the acceptance workflow runs
+# it), so the deploy account needs the same role on it as on the migrate job.
+resource "google_cloud_run_v2_job_iam_member" "deploy_qa" {
+  count    = var.qa_enabled ? 1 : 0
+  name     = google_cloud_run_v2_job.qa[0].name
+  location = var.region
+  role     = "roles/run.developer"
+  member   = google_service_account.deploy.member
+}
