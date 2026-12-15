@@ -22,7 +22,6 @@ export function ApplicantsIndex() {
     <div className="page">
       <header className="page__header">
         <h1 className="page__title">Applicants</h1>
-        <p className="page__lead">Choose a gig to review who applied.</p>
       </header>
       {state.status === "loading" ? <LoadingState label="Loading your gigs…" /> : null}
       {state.status === "error" ? (

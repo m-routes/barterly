@@ -118,6 +118,24 @@
   gap: var(--space-3);
 }
 
+/* A group of fields: no browser border, and the legend reads like a field label. */
+fieldset.stack-sm {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+fieldset.stack-sm > legend {
+  float: left;
+  width: 100%;
+  padding: 0;
+}
+
+fieldset.stack-sm > legend + * {
+  clear: both;
+}
+
 .actions-row {
   display: flex;
   flex-wrap: wrap;

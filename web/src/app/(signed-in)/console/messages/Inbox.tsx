@@ -17,7 +17,6 @@ export function Inbox() {
     <div className="page">
       <header className="page__header">
         <h1 className="page__title">Messages</h1>
-        <p className="page__lead">A chat opens when you shortlist or message an applicant.</p>
       </header>
       {state.status === "loading" ? <LoadingState label="Loading your messages…" /> : null}
       {state.status === "error" ? (

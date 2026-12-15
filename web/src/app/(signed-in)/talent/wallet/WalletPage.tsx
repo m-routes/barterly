@@ -283,9 +283,6 @@ export function WalletPage() {
     <div className="page page--narrow wallet">
       <header className="page__header">
         <h1 className="page__title">Wallet</h1>
-        <p className="page__lead">
-          What&apos;s held for you, what&apos;s yours to pay out, and where payouts go.
-        </p>
       </header>
       {state.status === "loading" ? <LoadingState label="Loading your wallet…" /> : null}
       {state.status === "error" ? (

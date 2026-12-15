@@ -65,7 +65,7 @@ describe("GigSearch", () => {
     const last = gigRequests().at(-1)!;
     expect(last.searchParams.get("cursor")).toBe("c2");
     expect(last.searchParams.get("compensation_model")).toBe("barter");
-    expect(screen.getByText("That's every gig that matches.")).toBeVisible();
+    expect(screen.queryByRole("button", { name: "Show more gigs" })).not.toBeInTheDocument();
   });
 
   it("offers to clear filters when nothing matches", async () => {

@@ -186,9 +186,7 @@ export function VerificationPage() {
     <div className="page page--narrow">
       <header className="page__header">
         <h1 className="page__title">Verification</h1>
-        <p className="page__lead">
-          Verified hosts get badges on their gigs. We never show your documents to talent.
-        </p>
+        <p className="page__lead">Talent see a badge, never your documents.</p>
       </header>
       {state.status === "loading" ? <LoadingState label="Loading your verification…" /> : null}
       {state.status === "error" ? (

@@ -30,7 +30,7 @@ import {
 import { api, unwrap } from "@/lib/api/client";
 import { describeError } from "@/lib/api/errors";
 import { useLoad } from "@/lib/hooks/useLoad";
-import { COMPENSATION_MODELS, ROLE_TEMPLATE_LABELS } from "@/lib/vendor/labels";
+import { COMPENSATION_MODELS } from "@/lib/vendor/labels";
 
 import { FilterDialog } from "./FilterDialog";
 
@@ -46,6 +46,7 @@ function fetchGigs(filters: GigFilters, cursor: string | null): Promise<GigPage>
 function GigCardLink({ gig }: { gig: GigCard }) {
   const place = [gig.property.name, gig.property.city].filter(Boolean).join(" · ");
   const work = workSummary(gig);
+  const when = [whenSummary(gig), work].filter(Boolean).join(" · ");
   return (
     <Link href={`/talent/gigs/${gig.id}`} className="gig-card" onClick={() => rememberCard(gig)}>
       <DestinationArt
@@ -60,14 +61,9 @@ function GigCardLink({ gig }: { gig: GigCard }) {
           {gig.host_verified ? <Chip>Verified host</Chip> : null}
         </span>
         <h2 className="gig-card__title">{gig.title}</h2>
-        <p className="gig-card__meta">
-          {ROLE_TEMPLATE_LABELS[gig.role_template]} · {place}
-        </p>
+        <p className="gig-card__meta">{place}</p>
         <p className="gig-card__get">{youGet(gig)}</p>
-        <p className="gig-card__meta">
-          {whenSummary(gig)}
-          {work ? ` · ${work}` : ""}
-        </p>
+        <p className="gig-card__meta">{when}</p>
       </span>
     </Link>
   );
@@ -120,9 +116,6 @@ export function GigSearch() {
     <div className="page">
       <header className="page__header">
         <h1 className="page__title">Find gigs</h1>
-        <p className="page__lead">
-          Work-exchange stays across India, ranked by how well they fit your profile.
-        </p>
       </header>
 
       <form
@@ -233,9 +226,7 @@ export function GigSearch() {
             >
               Show more gigs
             </Button>
-          ) : (
-            <p className="discover-count">That&apos;s every gig that matches.</p>
-          )}
+          ) : null}
         </section>
       ) : null}
     </div>

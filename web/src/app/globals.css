@@ -713,6 +713,12 @@ a {
   text-align: left;
 }
 
+/* Even space between a page's sections. Pages laid out as a grid (.stack, .review-page)
+   already space their children with a gap. */
+.page:not(.stack, .review-page) > * + * {
+  margin-top: var(--space-5);
+}
+
 /* ---------- Toasts (global error handler) ---------- */
 
 .toaster {

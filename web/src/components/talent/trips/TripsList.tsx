@@ -27,10 +27,6 @@ export function TripsList() {
     <div className="page">
       <header className="page__header">
         <h1 className="page__title">Trips</h1>
-        <p className="page__lead">
-          Every gig you&apos;ve accepted: sign the agreement, then find your booking, arrival pass,
-          hours and deliverables here.
-        </p>
       </header>
       {state.status === "loading" ? <LoadingState label="Loading your trips…" /> : null}
       {state.status === "error" ? (

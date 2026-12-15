@@ -27,9 +27,7 @@ export function NewProperty() {
       <header className="page__header">
         <BackLink />
         <h1 className="page__title">Add a property</h1>
-        <p className="page__lead">
-          Save the details and the map pin first. Then add photos and ask us to verify it.
-        </p>
+        <p className="page__lead">Save details and the map pin, then add photos.</p>
       </header>
       <PropertyForm
         initial={null}

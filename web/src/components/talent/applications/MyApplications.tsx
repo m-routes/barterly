@@ -32,7 +32,6 @@ export function MyApplications() {
     <div className="page">
       <header className="page__header">
         <h1 className="page__title">Applications</h1>
-        <p className="page__lead">Where each application stands, interviews and offers.</p>
       </header>
       {state.status === "loading" ? <LoadingState label="Loading your applications…" /> : null}
       {state.status === "error" ? (

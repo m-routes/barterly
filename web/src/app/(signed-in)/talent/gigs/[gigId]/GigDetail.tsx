@@ -63,7 +63,7 @@ function FitBreakdown({ fit }: { fit: Fit }) {
   if (!parts.length) return null;
   return (
     <details className="panel fit-breakdown">
-      <summary>Why this is a {fit.score}% fit</summary>
+      <summary>Why {fit.score}% fit</summary>
       {parts.map(([key, c]) => {
         const label = FIT_LABELS[key] ?? key.replaceAll("_", " ");
         const max = c.weight <= 1 ? Math.round(c.weight * 100) : Math.round(c.weight);
@@ -133,7 +133,10 @@ export function GigDetail() {
       <header className="page__header stack-sm">
         <span className="chip-row">
           <Chip tone="success">{COMPENSATION_MODELS[gig.compensation_model].badge}</Chip>
-          <Chip>{ROLE_TEMPLATE_LABELS[gig.role_template]}</Chip>
+          {ROLE_TEMPLATE_LABELS[gig.role_template] !==
+          COMPENSATION_MODELS[gig.compensation_model].badge ? (
+            <Chip>{ROLE_TEMPLATE_LABELS[gig.role_template]}</Chip>
+          ) : null}
           {card ? <span className="chip chip--outline">{card.fit.score}% fit</span> : null}
         </span>
         <h1 className="page__title">{gig.title}</h1>
@@ -144,11 +147,13 @@ export function GigDetail() {
               .join(" · ")}
           </p>
         ) : null}
-        <span className="chip-row">
-          {card?.host_verified ? <Chip tone="success">✓ ID verified host</Chip> : null}
-          {place?.verified ? <Chip tone="success">✓ Property verified</Chip> : null}
-          {place?.women_friendly ? <Chip tone="success">✓ Women-friendly host</Chip> : null}
-        </span>
+        {card?.host_verified || place?.verified || place?.women_friendly ? (
+          <span className="chip-row">
+            {card?.host_verified ? <Chip tone="success">✓ ID verified host</Chip> : null}
+            {place?.verified ? <Chip tone="success">✓ Property verified</Chip> : null}
+            {place?.women_friendly ? <Chip tone="success">✓ Women-friendly host</Chip> : null}
+          </span>
+        ) : null}
       </header>
 
       <dl className="gig-facts">
@@ -202,10 +207,7 @@ export function GigDetail() {
 
       {card ? <FitBreakdown fit={card.fit} /> : null}
 
-      <p className="note">
-        Hours are capped at 6 a day with one day off a week. Host contact details unlock only after
-        you both confirm and sign the agreement.
-      </p>
+      <p className="note">Max 6 hrs a day, 1 day off a week. Contacts unlock once you both sign.</p>
 
       {applied ? (
         <section className="panel offer-callout" aria-label="Your application">
