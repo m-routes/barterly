@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 
 import { RequireRole } from "@/components/auth/RequireRole";
+import { HeroMap } from "@/components/landing/maps";
 import { Logo } from "@/components/Logo";
 import { ErrorState, LoadingState } from "@/components/ui/states";
 import { api, unwrap } from "@/lib/api/client";
@@ -68,6 +69,7 @@ function ProfileSetup() {
 export default function VendorOnboardingPage() {
   return (
     <div className="auth-page">
+      <HeroMap className="auth-page__art" />
       <header className="auth-page__header">
         <Logo />
       </header>

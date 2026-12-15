@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 
+import { DestinationArt, placeForCity } from "@/components/landing/destinations";
 import { Chip } from "@/components/ui/StatusChip";
 import { EmptyState, ErrorState, LoadingState } from "@/components/ui/states";
 import { api, unwrap } from "@/lib/api/client";
@@ -86,8 +87,13 @@ function TripItems({ items }: { items: readonly AgreementListItem[] }) {
       {items.map((trip) => {
         const status = BOOKING_STATUS[trip.booking_status];
         return (
-          <li key={trip.id} className="panel agreement-list__item">
-            <div className="stack-xs">
+          <li key={trip.id} className="panel agreement-list__item trip-item">
+            <DestinationArt
+              place={placeForCity(trip.other_name)}
+              id={`trip-${trip.id}`}
+              className="trip-item__art"
+            />
+            <div className="stack-xs trip-item__body">
               <Link href={`/talent/trips/${trip.id}`} className="agreement-list__title">
                 {trip.gig_title}
               </Link>

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
 
+import { DestinationArt, placeForCity } from "@/components/landing/destinations";
 import { Button } from "@/components/ui/Button";
 import { Chip } from "@/components/ui/StatusChip";
 import { TextField } from "@/components/ui/fields";
@@ -47,20 +48,27 @@ function GigCardLink({ gig }: { gig: GigCard }) {
   const work = workSummary(gig);
   return (
     <Link href={`/talent/gigs/${gig.id}`} className="gig-card" onClick={() => rememberCard(gig)}>
-      <span className="chip-row">
-        <Chip tone="success">{COMPENSATION_MODELS[gig.compensation_model].badge}</Chip>
-        <span className="chip chip--outline">{gig.fit.score}% fit</span>
-        {gig.host_verified ? <Chip>Verified host</Chip> : null}
+      <DestinationArt
+        place={placeForCity(gig.property.city)}
+        id={`gig-${gig.id}`}
+        className="gig-card__art"
+      />
+      <span className="gig-card__body">
+        <span className="chip-row">
+          <Chip tone="success">{COMPENSATION_MODELS[gig.compensation_model].badge}</Chip>
+          <span className="chip chip--outline">{gig.fit.score}% fit</span>
+          {gig.host_verified ? <Chip>Verified host</Chip> : null}
+        </span>
+        <h2 className="gig-card__title">{gig.title}</h2>
+        <p className="gig-card__meta">
+          {ROLE_TEMPLATE_LABELS[gig.role_template]} · {place}
+        </p>
+        <p className="gig-card__get">{youGet(gig)}</p>
+        <p className="gig-card__meta">
+          {whenSummary(gig)}
+          {work ? ` · ${work}` : ""}
+        </p>
       </span>
-      <h2 className="gig-card__title">{gig.title}</h2>
-      <p className="gig-card__meta">
-        {ROLE_TEMPLATE_LABELS[gig.role_template]} · {place}
-      </p>
-      <p className="gig-card__get">{youGet(gig)}</p>
-      <p className="gig-card__meta">
-        {whenSummary(gig)}
-        {work ? ` · ${work}` : ""}
-      </p>
     </Link>
   );
 }

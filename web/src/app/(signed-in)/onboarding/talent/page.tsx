@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 
 import { RequireRole } from "@/components/auth/RequireRole";
+import { HeroMap } from "@/components/landing/maps";
 import { Logo } from "@/components/Logo";
 import { TalentProfileEditor } from "@/components/talent/TalentProfileEditor";
 import { useSession } from "@/lib/session/session";
@@ -24,6 +25,7 @@ function ProfileSetup() {
 export default function TalentOnboardingPage() {
   return (
     <div className="auth-page">
+      <HeroMap className="auth-page__art" />
       <header className="auth-page__header">
         <Logo />
       </header>

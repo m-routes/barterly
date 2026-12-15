@@ -2,41 +2,45 @@
  * Barterly design tokens and base styles. Mobile first: base rules are for phones,
  * min-width queries add the larger layouts.
  *
- * Theme: warm light ground, coral accent, lavender and pastel highlights, bold headings.
+ * Theme: cream paper, forest-green actions, terracotta and sea-blue accents, light
+ * geometric headings (as on the landing page).
  * Contrast (WCAG 2.1 AA; text needs 4.5:1, control borders 3:1), on --color-ground:
- *   ink 14.0 · ink-muted 6.1 · accent 4.95 · accent-hover 6.4 · danger 6.9 · field border 3.6
- *   white on accent 5.2 · accent on accent-soft 4.6 · accent on surface-sunken 4.5
- *   ground on ink (toasts) 14.0
- * --color-coral-bright and --color-lavender are decoration only: never text, never the
- * only sign of a state.
+ *   ink 14.1 · ink-muted 5.8 (5.3 on surface-sunken) · accent 9.8 · accent-hover 7.0
+ *   danger 6.3 · field border 3.5 (4.1 on white) · focus ring 4.6 · terracotta text 5.7
+ *   white on accent 11.2 · accent on accent-soft 9.0 · accent on surface-sunken 8.9
+ *   ground on ink (toasts) 14.1
+ * --color-coral-bright, --color-lavender, --color-pink and --color-sea are decoration
+ * only: never text, never the only sign of a state.
  */
 
 :root {
   /* Brand */
-  --color-ground: #fbf8f3;
-  --color-ink: #1f2a24;
-  --color-accent: #c0402a;
+  --color-ground: #f3efe5;
+  --color-ink: #20211e;
+  --color-accent: #2a4030;
 
   /* Derived */
   --color-surface: #ffffff;
-  --color-surface-sunken: #f3eee5;
-  --color-ink-muted: #56615a;
-  --color-accent-hover: #a3361f;
-  --color-accent-soft: #fdeeea;
+  --color-surface-sunken: #ebe5d8;
+  --color-ink-muted: #5a5d55;
+  --color-accent-hover: #3b5738;
+  --color-accent-soft: #e1e9db;
   --color-on-accent: #ffffff;
-  --color-border: #e3dccf; /* decorative dividers only */
-  --color-border-strong: #7e847b; /* form controls: 3:1 against ground and surface */
+  --color-border: #e3ddd0; /* decorative dividers only */
+  --color-border-strong: #7d7f76; /* form controls: 3:1 against ground and surface */
   --color-danger: #a4262c;
   --color-danger-soft: #fbeaea;
   --color-focus: #c0402a;
+  --color-terracotta: #a8371f; /* text-safe terracotta for highlights */
 
   /* Decoration (see the note above) */
-  --color-coral-bright: #f07a62;
-  --color-lavender: #e4dcfb;
-  --color-pink: #fdf1ee;
+  --color-coral-bright: #c4623f;
+  --color-lavender: #d9eef4;
+  --color-pink: #f6e3d9;
+  --color-sea: #79c2d4;
 
   /* Type */
-  --font-heading: "Space Grotesk", system-ui, sans-serif;
+  --font-heading: "DM Sans", system-ui, sans-serif;
   --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --text-sm: 0.875rem;
   --text-base: 1rem;
@@ -58,7 +62,7 @@
   --radius-md: 12px;
   --radius-lg: 20px;
   --touch-target: 44px;
-  --shadow-card: 0 1px 2px rgb(31 42 36 / 6%), 0 4px 16px rgb(31 42 36 / 6%);
+  --shadow-card: 0 1px 2px rgb(32 33 30 / 6%), 0 10px 30px rgb(32 33 30 / 8%);
   --sidebar-width: 15.5rem;
 
   color-scheme: light;
@@ -91,10 +95,14 @@ h1,
 h2,
 h3 {
   font-family: var(--font-heading);
-  font-weight: 700;
+  font-weight: 500;
   line-height: 1.15;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
   margin: 0;
+}
+
+h3 {
+  font-weight: 600;
 }
 
 p {
@@ -194,7 +202,7 @@ a {
   min-height: var(--touch-target);
   padding: 0 var(--space-5);
   border: 2px solid transparent;
-  border-radius: var(--radius-sm);
+  border-radius: 999px;
   font: inherit;
   font-weight: 600;
   text-decoration: none;
@@ -345,6 +353,24 @@ a {
   font-weight: 600;
 }
 
+/*
+ * In the signed-in pages each form section is a white card, like the landing page's
+ * panels. (Inside the sign-up card they stay flat, to avoid a card in a card.) The
+ * floated legend joins the grid as an ordinary row, so it sits inside the card.
+ */
+.page .form-section {
+  padding: var(--space-5);
+  border-radius: 20px;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.page .form-section > .form-section__title {
+  float: left;
+  width: 100%;
+  font-weight: 500;
+}
+
 .form-grid {
   display: grid;
   gap: var(--space-4);
@@ -474,14 +500,42 @@ a {
 
 /* ---------- Auth and onboarding pages ---------- */
 
+/* The hill-town art from the landing page sits behind; the card stays plain white. */
 .auth-page {
+  position: relative;
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
+  overflow: hidden;
+  background: #bfe2ec;
+}
+
+.auth-page__art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.auth-page__header,
+.auth-page__main,
+.auth-page > footer {
+  position: relative;
 }
 
 .auth-page__header {
   padding: var(--space-3) var(--space-4);
+}
+
+.auth-page > .legal-footer {
+  background: rgb(243 239 229 / 0.94);
+}
+
+.auth-page__header .logo {
+  display: inline-flex;
+  padding: var(--space-1) var(--space-3) var(--space-1) var(--space-1);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.85);
 }
 
 .auth-page__main {
@@ -499,8 +553,8 @@ a {
   gap: var(--space-5);
   padding: var(--space-5);
   background: var(--color-surface);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-card);
+  border-radius: 24px;
+  box-shadow: 0 30px 60px rgb(32 33 30 / 0.22);
 }
 
 .auth-card form {
@@ -514,6 +568,8 @@ a {
 
 .auth-card__title {
   font-size: var(--text-2xl);
+  font-weight: 400;
+  letter-spacing: -0.03em;
 }
 
 .auth-card__lead {

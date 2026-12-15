@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 
+import { HeroMap } from "@/components/landing/maps";
 import { Logo } from "@/components/Logo";
 import { ErrorState, LoadingState } from "@/components/ui/states";
 import { api, unwrap } from "@/lib/api/client";
@@ -55,6 +56,7 @@ export default function ChooseRolePage() {
 
   return (
     <div className="auth-page">
+      <HeroMap className="auth-page__art" />
       <header className="auth-page__header">
         <Logo />
       </header>

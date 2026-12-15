@@ -84,3 +84,26 @@
 .summary dd a {
   overflow-wrap: anywhere;
 }
+
+/* Trips list: each trip gets a small illustration, seeded by the host, as decoration. */
+.trip-item {
+  flex-wrap: nowrap;
+}
+
+.trip-item__art {
+  flex: none;
+  width: 3.25rem;
+  height: 4rem;
+  border-radius: 12px;
+}
+
+.trip-item__body {
+  flex: 1;
+  min-width: 0;
+}
+
+@media (max-width: 30rem) {
+  .trip-item {
+    flex-wrap: wrap;
+  }
+}
