@@ -12,7 +12,8 @@ import { Button } from "@/components/ui/Button";
 import { useSession } from "@/lib/session/session";
 
 import { AreaProvider, type Area } from "./area";
-import { activeIn, type ShellSection } from "./sections";
+import { activeIn, groupSections, type ShellSection } from "./sections";
+import "./shell.css";
 
 function SectionIcon({ path }: { path: string }) {
   return (
@@ -49,22 +50,31 @@ function Sidebar({
   const { signOut } = useSession();
   return (
     <>
-      <nav aria-label={navLabel}>
-        <ul className="sidebar__list">
-          {sections.map((section) => (
-            <li key={section.href}>
-              <Link
-                href={section.href}
-                className="sidebar__link"
-                aria-current={active?.href === section.href ? "page" : undefined}
-                onClick={onNavigate}
-              >
-                <SectionIcon path={section.icon} />
-                {section.label}
-              </Link>
-            </li>
-          ))}
-        </ul>
+      <nav aria-label={navLabel} className="sidebar__nav">
+        {groupSections(sections).map((group) => (
+          <div key={group.label} className="sidebar__group">
+            {group.label ? (
+              <p className="sidebar__group-label" aria-hidden="true">
+                {group.label}
+              </p>
+            ) : null}
+            <ul className="sidebar__list">
+              {group.sections.map((section) => (
+                <li key={section.href}>
+                  <Link
+                    href={section.href}
+                    className="sidebar__link"
+                    aria-current={active?.href === section.href ? "page" : undefined}
+                    onClick={onNavigate}
+                  >
+                    <SectionIcon path={section.icon} />
+                    {section.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </nav>
       <div className="sidebar__footer">
         <NotificationsLink unread={unread} onNavigate={onNavigate} />

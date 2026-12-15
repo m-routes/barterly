@@ -1,0 +1,96 @@
+/*
+ * The signed-in app's look: a light grey ground, a white sidebar grouped under small
+ * labels, and flat white cards with a thin border. The palette is set on .console, so
+ * the landing pages and sign-in keep theirs.
+ *
+ * Contrast (WCAG 2.1): ink on ground 15.2:1; muted text 5.6:1 on white and 5.1:1 on
+ * ground; accent text and white on accent 5.3:1; accent on its soft tint 4.6:1; the
+ * active-item bar (non-text) 3.3:1 on white.
+ */
+.console {
+  --color-ground: #f4f5f2;
+  --color-ink: #1c1f1b;
+  --color-ink-muted: #646a62;
+  --color-accent: #1b7a52;
+  --color-accent-hover: #156342;
+  --color-accent-soft: #e5f3eb;
+  --color-surface-sunken: #eef0ec;
+  --color-border: #e6e8e3;
+  --color-active-bar: #22a06b;
+  --shadow-card: none;
+  --card-radius: 16px;
+
+  background: var(--color-ground);
+  color: var(--color-ink);
+}
+
+/* ---------- Sidebar ---------- */
+
+.console__sidebar,
+.console__topbar {
+  background: var(--color-surface);
+}
+
+.sidebar__nav {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.sidebar__group-label {
+  margin: 0 0 var(--space-1);
+  padding: 0 var(--space-3);
+  font-size: 0.8125rem;
+  color: var(--color-ink-muted);
+}
+
+.console .sidebar__link {
+  position: relative;
+  font-weight: 400;
+  font-size: 0.9375rem;
+}
+
+.console .sidebar__link[aria-current="page"] {
+  font-weight: 500;
+}
+
+/* The bar at the sidebar's edge next to the current page. */
+.console .sidebar__link[aria-current="page"]::before {
+  content: "";
+  position: absolute;
+  left: calc(-1 * var(--space-4));
+  top: var(--space-2);
+  bottom: var(--space-2);
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--color-active-bar);
+}
+
+/* ---------- Pages and cards ---------- */
+
+.console .page__title {
+  font-size: 1.5rem;
+  font-weight: 500;
+}
+
+.console .panel,
+.console .page .form-section {
+  padding: var(--space-5);
+  border: 1px solid var(--color-border);
+  border-radius: var(--card-radius);
+  box-shadow: none;
+}
+
+.console .panel__title {
+  font-size: 1.0625rem;
+  font-weight: 500;
+}
+
+.console .button {
+  border-radius: 10px;
+}
+
+@media (min-width: 64rem) {
+  .console .page {
+    max-width: 76rem;
+  }
+}
