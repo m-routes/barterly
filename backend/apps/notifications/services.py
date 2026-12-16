@@ -221,7 +221,11 @@ def enqueue(delivery: Delivery, *, now: datetime | None = None) -> None:
 
 
 def _recipients(delivery: Delivery) -> tuple[str, ...]:
+    from apps.qa.demo import is_demo_user
+
     user = delivery.notification.user
+    if is_demo_user(user):  # demo people get in-app notifications only
+        return ()
     if delivery.channel == Channel.PUSH:
         return tuple(
             PushDevice.objects.filter(user=user, disabled_at__isnull=True)

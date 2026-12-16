@@ -26,6 +26,10 @@ class RoleAlreadySet(Exception):
     pass
 
 
+class ReservedNumber(Exception):
+    """The phone is in the demo range (apps.qa.demo), which never signs in by code."""
+
+
 @dataclass(frozen=True)
 class SignInResult:
     user: User
@@ -36,6 +40,10 @@ class SignInResult:
 
 def sign_in(verified: VerifiedIdentity, *, request=None) -> SignInResult:
     """Fetch or create the user for a verified phone and issue a token pair."""
+    from apps.qa.demo import is_demo_phone
+
+    if is_demo_phone(verified.phone):
+        raise ReservedNumber
     with transaction.atomic():
         # No password: these users only ever sign in with an OTP.
         user, created = User.objects.get_or_create(
@@ -51,12 +59,17 @@ def sign_in(verified: VerifiedIdentity, *, request=None) -> SignInResult:
             )
     if not user.is_active:
         raise AccountDisabled
-    update_last_login(None, user)
-    refresh = RefreshToken.for_user(user)
     logger.info(
         "User signed in",
         extra={"user_id": str(user.pk), "new_user": created, "provider": verified.provider},
     )
+    return issue_tokens(user, created=created)
+
+
+def issue_tokens(user: User, *, created: bool = False) -> SignInResult:
+    """A fresh token pair for an active user (phone sign-in, or the demo)."""
+    update_last_login(None, user)
+    refresh = RefreshToken.for_user(user)
     return SignInResult(
         user=user, created=created, access=str(refresh.access_token), refresh=str(refresh)
     )

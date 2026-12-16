@@ -15,6 +15,8 @@ import { AreaProvider, type Area } from "./area";
 import { activeIn, groupSections, type ShellSection } from "./sections";
 import "./shell.css";
 
+import { DemoBanner } from "./DemoBanner";
+
 function SectionIcon({ path }: { path: string }) {
   return (
     <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
@@ -166,6 +168,7 @@ export function AppShell({
           />
         </aside>
         <main id="main" className="console__main" tabIndex={-1}>
+          <DemoBanner />
           <div className="console__utility">
             <NotificationBell unread={unread} onRead={() => void refresh()} />
           </div>

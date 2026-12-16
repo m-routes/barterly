@@ -20,7 +20,13 @@ from apps.accounts.serializers import (
     TokenPairSerializer,
     UserSerializer,
 )
-from apps.accounts.services.auth import AccountDisabled, RoleAlreadySet, choose_role, sign_in
+from apps.accounts.services.auth import (
+    AccountDisabled,
+    ReservedNumber,
+    RoleAlreadySet,
+    choose_role,
+    sign_in,
+)
 from apps.accounts.throttles import ExchangeIPThrottle, ExchangePhoneThrottle
 from apps.beta import invites
 from apps.beta import rules as beta_rules
@@ -121,18 +127,22 @@ class ExchangeView(_TokenEndpoint):
 
         try:
             result = sign_in(verified, request=request)
-        except AccountDisabled as exc:
+        except (AccountDisabled, ReservedNumber) as exc:
             raise AccountDisabledError from exc
-        user = result.user
-        body = {
-            "access": result.access,
-            "refresh": result.refresh,
-            "is_new_user": result.created,
-            "profile_complete": is_profile_complete(user),
-            "needs_role": not user.role,
-            "user": UserSerializer(user).data,
-        }
-        return Response(body)
+        return Response(sign_in_body(result))
+
+
+def sign_in_body(result) -> dict:
+    """The ExchangeResponseSerializer body for a SignInResult (also the demo's)."""
+    user = result.user
+    return {
+        "access": result.access,
+        "refresh": result.refresh,
+        "is_new_user": result.created,
+        "profile_complete": is_profile_complete(user),
+        "needs_role": not user.role,
+        "user": UserSerializer(user).data,
+    }
 
 
 class RefreshView(TokenRefreshView):

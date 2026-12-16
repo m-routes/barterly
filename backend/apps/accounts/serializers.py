@@ -18,6 +18,9 @@ class UserSerializer(serializers.ModelSerializer):
     profile_complete = serializers.SerializerMethodField(
         help_text="True once the user has a role and the matching profile."
     )
+    is_demo = serializers.SerializerMethodField(
+        help_text="True for a demo account (POST /api/v1/demo/start/): sample data, no codes."
+    )
     needs_consent = serializers.SerializerMethodField(
         help_text=(
             "True when the terms or the privacy policy were never accepted, or changed "
@@ -35,6 +38,7 @@ class UserSerializer(serializers.ModelSerializer):
             "is_active",
             "profile_complete",
             "needs_consent",
+            "is_demo",
             "created_at",
         ]
         read_only_fields = fields
@@ -42,6 +46,12 @@ class UserSerializer(serializers.ModelSerializer):
     @extend_schema_field(serializers.BooleanField())
     def get_profile_complete(self, user: User) -> bool:
         return is_profile_complete(user)
+
+    @extend_schema_field(serializers.BooleanField())
+    def get_is_demo(self, user: User) -> bool:
+        from apps.qa.demo import is_demo_user
+
+        return is_demo_user(user)
 
     @extend_schema_field(serializers.BooleanField())
     def get_needs_consent(self, user: User) -> bool:

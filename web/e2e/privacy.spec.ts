@@ -12,6 +12,7 @@ const vendor = {
   is_active: true,
   profile_complete: true,
   needs_consent: false,
+  is_demo: false,
   created_at: "2026-11-01T10:00:00Z",
 };
 

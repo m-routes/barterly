@@ -79,3 +79,17 @@ export function sentryConfig(): SentryConfig | null {
     release: process.env.SENTRY_RELEASE?.trim() || "unknown",
   };
 }
+
+/** Staging's web, where production's "Try the demo" goes. Override with DEMO_SITE_URL. */
+const STAGING_WEB_URL = "https://barterly-web-staging-430344535597.asia-south1.run.app";
+
+/**
+ * Where the no-sign-in demo runs (apps.qa.demo on the API). Test environments run it
+ * here; production never does (its API refuses) and links to staging's instead.
+ */
+export function demoSite(): { here: true } | { here: false; url: string } {
+  const env = process.env.BARTERLY_ENV?.trim() || "local";
+  if (env !== "production") return { here: true };
+  const url = process.env.DEMO_SITE_URL?.trim() || STAGING_WEB_URL;
+  return { here: false, url: url.replace(/\/+$/, "") };
+}

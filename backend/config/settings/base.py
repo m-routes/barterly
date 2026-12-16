@@ -140,6 +140,7 @@ REST_FRAMEWORK = {
     "EXCEPTION_HANDLER": "apps.common.exceptions.exception_handler",
     "DEFAULT_THROTTLE_RATES": {
         "auth_exchange_ip": env_str("THROTTLE_AUTH_EXCHANGE_IP", "60/hour"),
+        "demo_start": env_str("THROTTLE_DEMO_START", "20/hour"),
         "auth_exchange_phone": env_str("THROTTLE_AUTH_EXCHANGE_PHONE", "10/hour"),
         "media_upload": env_str("THROTTLE_MEDIA_UPLOAD", "120/hour"),
         "kyc_start": env_str("THROTTLE_KYC_START", "5/day"),
@@ -398,6 +399,9 @@ APP_VERSION_DEFAULTS = {
 EDGE_PROXY_IPS = env_list("EDGE_PROXY_IPS")
 # Acceptance testing (apps.qa): seed_staging may run here. Off in production, always.
 ALLOW_SEED = env_bool("ALLOW_SEED", True)
+# The no-sign-in demo (apps.qa.demo, POST /api/v1/demo/start/): on wherever seeding is,
+# unless switched off. Production forces it off.
+DEMO_ENABLED = env_bool("DEMO_ENABLED", ALLOW_SEED)
 # The admin persona's back-office password, for the acceptance suite. From the
 # environment (a CI secret) only; empty leaves the account without a password.
 SEED_ADMIN_PASSWORD = env_str("SEED_ADMIN_PASSWORD", "")

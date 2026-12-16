@@ -178,6 +178,40 @@ describe("auth endpoints", () => {
     expect(setCookie(response, REFRESH_COOKIE)).toContain("httponly");
   });
 
+  it("a demo start stores the session like a sign-in, without sending one", async () => {
+    upstream.mockResolvedValue(
+      jsonResponse(201, { access, refresh, user: { id: "d1", is_demo: true } }),
+    );
+    const response = await handleApiRequest(
+      request("/api/v1/demo/start/", {
+        method: "POST",
+        body: { side: "host" },
+        cookies: { [ACCESS_COOKIE]: "old-session" },
+      }),
+      API,
+    );
+    expect(response.status).toBe(201);
+    expect(await response.json()).toEqual({ user: { id: "d1", is_demo: true } });
+    expect(lastCall().url).toBe(`${API}/api/v1/demo/start/`);
+    expect(lastCall().init.headers.get("authorization")).toBeNull();
+    expect(setCookie(response, ACCESS_COOKIE)).toContain("httponly");
+    expect(setCookie(response, REFRESH_COOKIE)).toContain("httponly");
+  });
+
+  it("a demo switch proves the current demo session and stores the other side's", async () => {
+    upstream.mockResolvedValue(jsonResponse(200, { access, refresh, user: { id: "d2" } }));
+    const response = await handleApiRequest(
+      request("/api/v1/demo/switch/", {
+        method: "POST",
+        cookies: { [ACCESS_COOKIE]: "demo-session" },
+      }),
+      API,
+    );
+    expect(response.status).toBe(200);
+    expect(lastCall().init.headers.get("authorization")).toBe("Bearer demo-session");
+    expect(setCookie(response, ACCESS_COOKIE)).toContain(access.toLowerCase().slice(0, 20));
+  });
+
   it("exchange passes API errors through and sets no cookies", async () => {
     upstream.mockResolvedValue(jsonResponse(401, errorBody("invalid_sign_in_token")));
     const response = await handleApiRequest(

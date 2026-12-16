@@ -10,3 +10,6 @@ SECURE_HSTS_PRELOAD = False
 SILENCED_SYSTEM_CHECKS = ["security.W021"]
 
 SENTRY_ACTIVE = init_sentry(environment="staging")
+
+# Demo people (apps.qa.demo) sign with consent alone; everyone else as in production.
+ESIGN_PROVIDER = "apps.qa.demo.DemoAwareESignProvider"
