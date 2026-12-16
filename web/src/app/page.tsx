@@ -127,6 +127,9 @@ export default function TravellerLanding() {
               <Link href="/hosts">For hosts</Link>
             </li>
             <li>
+              <Link href="/demo">Demo</Link>
+            </li>
+            <li>
               <Link href="/login">Sign in</Link>
             </li>
           </ul>
@@ -160,6 +163,9 @@ export default function TravellerLanding() {
               <a href="#sample" className="travel__button travel__button--ghost">
                 See a sample stay
               </a>
+              <Link href="/demo" className="travel__button travel__button--ghost">
+                Try the demo
+              </Link>
             </div>
           </div>
 

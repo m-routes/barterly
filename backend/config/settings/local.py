@@ -41,3 +41,6 @@ if env_bool("LOCAL_ACCEPTANCE_STACK", False):
         "push": "apps.notifications.channels.fake.FakePush",
     }
     GEOCODER = "apps.geo.geocoders.FakeGeocoder"
+
+# Demo people (apps.qa.demo) sign with consent alone; everyone else as in production.
+ESIGN_PROVIDER = "apps.qa.demo.DemoAwareESignProvider"

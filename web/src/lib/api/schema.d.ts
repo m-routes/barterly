@@ -1756,6 +1756,46 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/api/v1/demo/start/": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /**
+     * Start a demo: a private sample host and traveller, no sign-in
+     * @description Test environments only (404 elsewhere). Builds a private world (a host with a property and gigs, a traveller with applications and bookings, a few sample applicants) and signs in as the chosen side. Demo accounts get no email, SMS or push, sign agreements with consent alone, and stop working after 24 hours.
+     */
+    post: operations["demo_start"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/demo/switch/": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /**
+     * Switch a demo to its other side (host to traveller, or back)
+     * @description Signs in as the same demo world's other person. Demo accounts only.
+     */
+    post: operations["demo_switch"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   "/api/v1/flags/": {
     parameters: {
       query?: never;
@@ -4623,6 +4663,21 @@ export interface components {
       | "mural"
       | "google_review"
       | "other";
+    DemoStart: {
+      /**
+       * @description Which side to start on: the host or the traveller.
+       *
+       *     * `host` - host
+       *     * `traveller` - traveller
+       */
+      side: components["schemas"]["DemoStartSideEnum"];
+    };
+    /**
+     * @description * `host` - host
+     *     * `traveller` - traveller
+     * @enum {string}
+     */
+    DemoStartSideEnum: "host" | "traveller";
     Device: {
       token: string;
       platform: components["schemas"]["DevicePlatformEnum"];
@@ -7456,6 +7511,8 @@ export interface components {
       readonly profile_complete: boolean;
       /** @description True when the terms or the privacy policy were never accepted, or changed since. Ask again (POST /api/v1/privacy/consents/) before going on. */
       readonly needs_consent: boolean;
+      /** @description True for a demo account (POST /api/v1/demo/start/): sample data, no codes. */
+      readonly is_demo: boolean;
       /** Format: date-time */
       readonly created_at: string;
     };
@@ -12677,6 +12734,98 @@ export interface operations {
         };
       };
       409: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["Error"];
+        };
+      };
+    };
+  };
+  demo_start: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["DemoStart"];
+        "application/x-www-form-urlencoded": components["schemas"]["DemoStart"];
+        "multipart/form-data": components["schemas"]["DemoStart"];
+      };
+    };
+    responses: {
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ExchangeResponse"];
+        };
+      };
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["Error"];
+        };
+      };
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["Error"];
+        };
+      };
+      429: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["Error"];
+        };
+      };
+    };
+  };
+  demo_switch: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ExchangeResponse"];
+        };
+      };
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["Error"];
+        };
+      };
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["Error"];
+        };
+      };
+      404: {
         headers: {
           [name: string]: unknown;
         };

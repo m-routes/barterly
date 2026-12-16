@@ -1,0 +1,60 @@
+/* The demo page's buttons and the banner shown inside a demo account. */
+
+.demo-start {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+}
+
+.demo-card__signin {
+  margin: var(--space-5) 0 0;
+  text-align: center;
+}
+
+.demo-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  margin-bottom: var(--space-5);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid #f0d9a8;
+  border-radius: 12px;
+  background: #fff7e6;
+  color: #5c4210;
+}
+
+.demo-banner__text {
+  margin: 0;
+}
+
+.demo-banner__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+
+.demo-banner .link-button {
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.demo-banner .link-button:disabled {
+  cursor: progress;
+  opacity: 0.7;
+}
+
+.demo-banner__error {
+  flex-basis: 100%;
+  margin: 0;
+  color: #8f1d12;
+}

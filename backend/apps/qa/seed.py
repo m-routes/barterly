@@ -269,6 +269,9 @@ class Seeder:
             location_confirmed=True,
         )
 
+    def gig_title(self, title: str) -> str:
+        return f"{title} (seed {self.batch})"
+
     def gig(self, vendor: User, prop, *, title: str, status: str = "live", **fields):
         """A gig created, submitted and reviewed like a real one, then moved to `status`."""
         from apps.gigs.constants import Actor, GigStatus
@@ -276,7 +279,7 @@ class Seeder:
 
         data = {
             "property": prop,
-            "title": f"{title} (seed {self.batch})",
+            "title": self.gig_title(title),
             "description": "Seeded gig for acceptance testing: help with the day-to-day.",
             "role_template": "volunteer",
             "compensation_model": "volunteer",

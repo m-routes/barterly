@@ -3,7 +3,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("server-only", () => ({}));
 
-import { firebaseWebConfig, localFakeSignIn, testNumbersAllowed } from "./env";
+import { demoSite, firebaseWebConfig, localFakeSignIn, testNumbersAllowed } from "./env";
 
 describe("testNumbersAllowed", () => {
   afterEach(() => vi.unstubAllEnvs());
@@ -39,5 +39,25 @@ describe("localFakeSignIn", () => {
     vi.stubEnv("BARTERLY_ENV", "local");
     vi.stubEnv("LOCAL_FAKE_SIGN_IN", "");
     expect(localFakeSignIn()).toBe(false);
+  });
+});
+
+describe("demoSite", () => {
+  afterEach(() => vi.unstubAllEnvs());
+
+  it("runs the demo here outside production", () => {
+    vi.stubEnv("BARTERLY_ENV", "staging");
+    expect(demoSite()).toEqual({ here: true });
+  });
+
+  it("sends production visitors to staging's demo", () => {
+    vi.stubEnv("BARTERLY_ENV", "production");
+    vi.stubEnv("DEMO_SITE_URL", "");
+    expect(demoSite()).toEqual({
+      here: false,
+      url: "https://barterly-web-staging-430344535597.asia-south1.run.app",
+    });
+    vi.stubEnv("DEMO_SITE_URL", "https://demo.example.test/");
+    expect(demoSite()).toEqual({ here: false, url: "https://demo.example.test" });
   });
 });

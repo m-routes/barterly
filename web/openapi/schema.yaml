@@ -4928,6 +4928,91 @@ paths:
               schema:
                 $ref: '#/components/schemas/Error'
           description: ''
+  /api/v1/demo/start/:
+    post:
+      operationId: demo_start
+      description: Test environments only (404 elsewhere). Builds a private world
+        (a host with a property and gigs, a traveller with applications and bookings,
+        a few sample applicants) and signs in as the chosen side. Demo accounts get
+        no email, SMS or push, sign agreements with consent alone, and stop working
+        after 24 hours.
+      summary: 'Start a demo: a private sample host and traveller, no sign-in'
+      tags:
+      - demo
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DemoStart'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/DemoStart'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/DemoStart'
+        required: true
+      security:
+      - {}
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExchangeResponse'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: ''
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: ''
+  /api/v1/demo/switch/:
+    post:
+      operationId: demo_switch
+      description: Signs in as the same demo world's other person. Demo accounts only.
+      summary: Switch a demo to its other side (host to traveller, or back)
+      tags:
+      - demo
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExchangeResponse'
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: ''
   /api/v1/flags/:
     get:
       operationId: flags_values
@@ -12390,6 +12475,27 @@ components:
         * `mural` - Mural / artwork
         * `google_review` - Google review
         * `other` - Other
+    DemoStart:
+      type: object
+      properties:
+        side:
+          allOf:
+          - $ref: '#/components/schemas/DemoStartSideEnum'
+          description: |-
+            Which side to start on: the host or the traveller.
+
+            * `host` - host
+            * `traveller` - traveller
+      required:
+      - side
+    DemoStartSideEnum:
+      enum:
+      - host
+      - traveller
+      type: string
+      description: |-
+        * `host` - host
+        * `traveller` - traveller
     Device:
       type: object
       properties:
@@ -18603,6 +18709,11 @@ components:
           description: True when the terms or the privacy policy were never accepted,
             or changed since. Ask again (POST /api/v1/privacy/consents/) before going
             on.
+        is_demo:
+          type: boolean
+          readOnly: true
+          description: 'True for a demo account (POST /api/v1/demo/start/): sample
+            data, no codes.'
         created_at:
           type: string
           format: date-time
@@ -18612,6 +18723,7 @@ components:
       - email
       - id
       - is_active
+      - is_demo
       - needs_consent
       - phone
       - profile_complete

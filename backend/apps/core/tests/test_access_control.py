@@ -55,6 +55,9 @@ PUBLIC = {
     ("GET", "/api/v1/skills/"): "The public skills list.",
     ("GET", "/api/v1/beta/"): "The closed-beta rules, shown before sign-up.",
     ("POST", "/api/v1/auth/exchange/"): "Sign-in: the Firebase token is the credential.",
+    ("POST", "/api/v1/demo/start/"): (
+        "The demo (test environments only): makes a new private world; reaches no one else's."
+    ),
     ("POST", "/api/v1/auth/refresh/"): "The refresh token is the credential.",
     ("POST", "/api/v1/auth/logout/"): "Revokes the refresh token it's given.",
     ("POST", "/api/v1/billing/webhooks/razorpay/"): "Signed webhook.",

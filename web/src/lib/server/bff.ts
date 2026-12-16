@@ -22,6 +22,9 @@ import {
 const EXCHANGE = "/api/v1/auth/exchange/";
 const REFRESH = "/api/v1/auth/refresh/";
 const LOGOUT = "/api/v1/auth/logout/";
+// The demo (test environments) signs in without a code: same token handling as EXCHANGE.
+const DEMO_START = "/api/v1/demo/start/";
+const DEMO_SWITCH = "/api/v1/demo/switch/";
 
 const SAFE_METHODS = new Set(["GET", "HEAD", "OPTIONS"]);
 const FORWARD_REQUEST_HEADERS = ["accept", "accept-language", "content-type", "x-request-id"];
@@ -137,11 +140,19 @@ function isTokens(value: unknown): value is Tokens & Record<string, unknown> {
   return typeof v.access === "string" && typeof v.refresh === "string";
 }
 
-/** POST auth/exchange: store the tokens in cookies and return the rest of the body. */
-async function exchange(request: NextRequest, apiUrl: string): Promise<NextResponse> {
-  const upstream = await callApi(apiUrl, EXCHANGE, {
+/**
+ * POST auth/exchange (or a demo start/switch): store the tokens in cookies and return the
+ * rest of the body. Only the switch sends the current session, to prove which demo it is.
+ */
+async function exchange(
+  request: NextRequest,
+  apiUrl: string,
+  path = EXCHANGE,
+): Promise<NextResponse> {
+  const session = path === DEMO_SWITCH ? request.cookies.get(ACCESS_COOKIE)?.value : undefined;
+  const upstream = await callApi(apiUrl, path, {
     method: "POST",
-    headers: jsonHeaders(request),
+    headers: jsonHeaders(request, session),
     body: await request.text(),
   });
   if (!upstream) return unavailable();
@@ -220,7 +231,9 @@ export async function handleApiRequest(
   }
   const path = upstreamPath(request);
   if (request.method === "POST") {
-    if (path === EXCHANGE) return exchange(request, apiUrl);
+    if (path === EXCHANGE || path === DEMO_START || path === DEMO_SWITCH) {
+      return exchange(request, apiUrl, path);
+    }
     if (path === REFRESH) return refresh(request, apiUrl);
     if (path === LOGOUT) return logout(request, apiUrl);
   }

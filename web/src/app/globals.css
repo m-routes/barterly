@@ -562,6 +562,11 @@ a {
   gap: var(--space-4);
 }
 
+.auth-card__demo {
+  margin: var(--space-4) 0 0;
+  text-align: center;
+}
+
 .auth-card--wide {
   max-width: 40rem;
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
+import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { useForm } from "react-hook-form";
@@ -182,6 +183,9 @@ export function LoginForm(props: Props) {
           >
             Send code
           </Button>
+          <p className="auth-card__demo">
+            Just looking? <Link href="/demo">Try the demo</Link>
+          </p>
         </form>
       )}
       <div ref={setRecaptchaHost} />
